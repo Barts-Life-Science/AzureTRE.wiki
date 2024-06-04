@@ -6,20 +6,26 @@ This page contains the user documentation for the Barts Health Precision Medicin
 
 A note on terminology: We refer to a **Secure Data Environment** (SDE) and a **Trusted Research Environment** (TRE) interchangeably here. Locally, we prefer the SDE designation, but we're based on a package which calls itself a TRE. To all intents and purposes, they mean the same thing.
 
-Our SDE is deployed in Azure, Microsoft's cloud.
-
 ### What is it
-The SDE is based on the [AzureTRE](https://github.com/microsoft/AzureTRE) package from Microsoft. This is an implementation built by Microsoft as an accelerator for the community. It's not a product in the sense that you can't just click on a button in the Azure portal and have it deploy, and they don't officially support it at this time. For this reason, we have to develop it further ourselves, so that it serves our needs.
+As the name implies, an SDE is an environment in which data can be analysed securely. This means that there is no direct access to the internet, data cannot be uploaded or downloaded freely. This greatly reduces the possibility of data leaks, accidental or otherwise, and is a requirement for handling sensitive data.
 
-### Who's it for
+Data can only be put into or extracted from the SDE by one of two routes:
+* Data requested via the DAC will be pushed into the project storage after any appropriate pre-processing, such as anonymisation.
+* Other data can be imported or exported by going through an 'airlock' process, where the data is staged through secure storage and is reviewed by the PMP team before access is granted.
+
+In order to keep the data secure, there are some restrictions on the analysis environment. The data can be accessed through **virtual machines** (VMs), contained in a **workspace**. Each workspace is unique to a project, with only project-members having access to it. The VMs in a workspace cannot be accessed directly through SSH, they have to be accessed by a web-based virtual desktop.
+
+[Our SDE](https://github.com/Barts-Life-Science/AzureTRE) is based on the [AzureTRE](https://github.com/microsoft/AzureTRE) package from Microsoft. This is an implementation built by Microsoft as an 'accelerator' for the community. It's not a product in the sense that you can't just click on a button in the Azure portal and have it deploy, and they don't officially support it at this time. For this reason, we have to develop it further ourselves, so that it satisfies all our requirements. See the [timeline](#Timeline) below for more details.
 
 ## Getting started
+Once a project has been approved through the DAC(link?), we will provision a workspace for it. Users will be assigned one of two roles:
+* **Workspace Administrator**, who can create and destroy resources in the workspace, or 
+* **Workspace Researcher**, who can use resources, but not create or destroy them.
 
-### How to get access
+You should then be able to [log into the SDE](https://sde002.uksouth.cloudapp.azure.com/), select your workspace, and view/manage/use the resources in it.
 
 ### Getting help
-
-### Accessing a workspace
+TBD. For now, just contact us by email.
 
 ### Importing data to the TRE
 
@@ -28,3 +34,5 @@ The SDE is based on the [AzureTRE](https://github.com/microsoft/AzureTRE) packag
 ## More details about workspaces
 
 ## Timeline
+
+## FAQ
