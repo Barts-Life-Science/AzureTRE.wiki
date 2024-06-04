@@ -17,15 +17,19 @@ In order to keep the data secure, there are some restrictions on the analysis en
 
 [Our SDE](https://github.com/Barts-Life-Science/AzureTRE) is based on the [AzureTRE](https://github.com/microsoft/AzureTRE) package from Microsoft. This is an implementation built by Microsoft as an 'accelerator' for the community. It's not a product in the sense that you can't just click on a button in the Azure portal and have it deploy, and they don't officially support it at this time. For this reason, we have to develop it further ourselves, so that it satisfies all our requirements. See the [timeline](#Timeline) below for more details.
 
-## Getting started
+## Project workspaces
+A workspace is a container for resources, or 'services' for a project. Services include things like a git mirror based on [Gitea](https://about.gitea.com/), a [Nexus repository](https://www.sonatype.com/products/sonatype-nexus-repository) which allows you to access software repositories such as [CRAN](https://cran.r-project.org/) and [PyPi](https://pypi.org/), and a [Guacamole Virtual Desktop](https://guacamole.apache.org/) service, which allows you to create virtual machines. More detail on each service is available elsewhere (**TBD**).
+
 Once a project has been approved through the DAC, we will provision a workspace for it. Users will be assigned one of two roles:
 * **Workspace Administrator**, who can create and destroy resources in the workspace, or 
-* **Workspace Researcher**, who can use resources, but not create or destroy them.
+* **Workspace Researcher**, who can use resources, but can only create or destroy selected resources, such as virtual machines.
 
-You should then be able to [log into the SDE](https://sde002.uksouth.cloudapp.azure.com/), select your workspace, and view/manage/use the resources in it.
+A Workspace Administrator can manage all the resources created by any researcher, but a researcher can only manage resources that they themselves create.
+
+You should then be able to [log into the SDE](https://sde002.uksouth.cloudapp.azure.com/), select your workspace, and view/manage/use the resources in your project.
 
 ### Getting help
-TBD. For now, just contact us by email.
+**TBD**. For now, just contact us by email.
 
 ## Using your workspace
 See [Using your workspace](Using-your-workspace)
@@ -39,4 +43,4 @@ The approximate timeline for the SDE development is as follows:
 * Further development and enhancements will continue throughout 2025, at least.
 
 ## FAQ
-TBD
+**TBD**
