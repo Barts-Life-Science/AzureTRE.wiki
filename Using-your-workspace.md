@@ -46,7 +46,7 @@ You cannot, at this time, specify the size of the disk for the virtual machine. 
 
 Similarly, the options for VM image and size are currently rather limited. We expect to add options in the future for VMs with GPUs etc, and we are aware of the need to customise images for different use-cases. Again, please [contact us](mailto:bartshealth.researchdatasupport@nhs.net) to let us know your requirements.
 
-Leave the **Shared storage** button selected. This means your VM will have access to storage that exists at the workspace-level, so will persist if you delete your VM. If you only use the VM disk, you will lose everything on it when the VM is destroyed.
+Leave the **Shared storage** button selected. This means your VM will have access to storage that exists at the workspace-level, so will persist if you delete your VM. If you only use the VM disk, you will lose everything on it when the VM is destroyed. There's more info on working with data in the [Working with data](Working-with-data) page.
 <img width="648" alt="06 Fill in the parameters" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/4e91ad5f-b913-4c0e-b8b7-91d36732f29d">
 <br/>
 
@@ -63,24 +63,32 @@ The deployment progresses through several stages:
 <img width="1348" alt="08 Follow VM creation process" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e683a916-2199-4e47-9f3f-f958afdc17ba">
 <br/>
 
+The **Operations** tab shows you detail of the deployment steps. The overall progress of the deployment is visible in the top-right in this view. Other buttons are greyed out at this point, and will remain so until the deployment finishes. This typically takes 5-10 minutes, but can take longer sometimes.
 <img width="1352" alt="09 VM is there" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/a7879575-e084-4713-a585-4b4684f25327">
 <br/>
 
+Now the VM is fully deployed, it's shown as **running** in the title, and the **Update**, **Delete** and **Actions** buttons are now active. In the **Actions** menu, there are three options:
+* **Reset password** - ignore this, you don't need a password to access the VM.
+* **Start** will start the VM if it has been stopped, and
+* **Stop** will stop a running VM.
+You will be charged for your VM all the time it is running. If you know you won't need it for a while (e.g. overnight, weekends, or holidays), it makes sense to **Stop** it when you don't need it, and **Start** it again to save your project budget.
+N.B. we envisage having the ability to auto-shutdown machines which are idle for, say, an hour, but that won't be implemented soon.
 <img width="740" alt="10 VM action buttons" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/31bb814e-4284-41f9-999a-be461162a807">
 <br/>
 
+Once the VM is fully booted, the Guacamole page will look like this. The VM is shown, with a **Connect** button, which will launch a new browser window connected to your VM.
 <img width="809" alt="11 Guacamole with booted VM" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/63f8c823-3d1b-4b52-828c-68b2ae22af02">
 <br/>
 
+Clicking the **Connect** button takes you to your virtual desktop. In this case, it's Ubuntu. You can hover over the icons for help on each.
 <img width="1357" alt="12 Linux Desktop" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/98889395-f338-44bc-bc1d-10ed44b75ca0">
 <br/>
 
+Clicking the **Terminal** icon brings up a terminal window.
 <img width="917" alt="13 Linux Desktop with terminal" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e3a8d2c1-c29f-4ce4-b60d-dfdcc0e8ffd6">
 <br/>
 
-<img width="652" alt="14 VM action menu from Guacamole" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/f572e621-a0cd-4603-9d8e-b10b2bce8dc5">
-<br/>
-
+## Working with Linux VMs
 
 
 
