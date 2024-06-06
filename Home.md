@@ -22,10 +22,10 @@ In order to keep the data secure, there are some restrictions on the analysis en
 A workspace is a container for resources, or 'services' for a project. Services include things like a git mirror based on [Gitea](https://about.gitea.com/), a [Nexus repository](https://www.sonatype.com/products/sonatype-nexus-repository) which allows you to access software repositories such as [CRAN](https://cran.r-project.org/) and [PyPi](https://pypi.org/), and a [Guacamole Virtual Desktop](https://guacamole.apache.org/) service, which allows you to create virtual machines. More detail on each service is available elsewhere (**TBD**).
 
 Once a project has been approved through the DAC, we will provision a workspace for it. Users will be assigned one of two roles:
-* **Workspace Administrator**, who can create and destroy resources in the workspace, or 
+* **Workspace Owner**, who can create and destroy resources in the workspace, or 
 * **Workspace Researcher**, who can use resources, but can only create or destroy selected resources, such as virtual machines.
 
-A Workspace Administrator can manage all the resources created by any researcher, but a researcher can only manage resources that they themselves create.
+A Workspace Owner can manage all the resources created by any researcher, but a researcher can only manage resources that they themselves create.
 
 You should then be able to [log into the SDE](https://sde002.uksouth.cloudapp.azure.com/), select your workspace, and view/manage/use the resources in your project.
 
