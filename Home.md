@@ -42,6 +42,3 @@ The approximate timeline for the SDE development is as follows:
 * By autumn 2024, we expect to release an MVP, or Minimum Viable Product. This means the basic functionality is there for most or all types of analysis, and the platform is ready for a broader range of users.
 * In Spring 2025, we expect to release a full production version, with the features and functionality we need to support the full range of analysis activities.
 * Further development and enhancements will continue throughout 2025, at least.
-
-## FAQ
-**TBD**
