@@ -19,19 +19,25 @@ For importing, the workflow looks like this:
 * If approved, the researcher will then receive an email with a secure URL to allow them to retrieve data from the workspace, using a VM within the workspace.
 
 ### Creating an airlock request
-In your workspace, in the sidebar on the left, there's an **Airlock** button. 
-### Uploading data
-
-### Retrieving the data in a workspace VM
-
+In your workspace, in the sidebar on the left, there's an **Airlock** button. Click that, and you'll see the Airlock landing page. In this example, there are no requests yet. Click the **New request** button to create one.
 ![20 Airlock landing page](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/f590fd56-9e26-4580-b8d0-4b6ad99a5d65)
 <br/>
+
+Choose between an import request and an export request.
 ![21 Airlock import-export](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/8d2d8f2b-a563-43dd-a6b7-9b8ae677ae76)
 <br/>
+
+Give a name and description, then click **Create**, then confirm that you want to create the request.
 ![22 Airlock create form](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/09c9859a-6728-4d9b-8170-ff95291f5a50)
 <br/>
+
+Once your request is created, you need to upload the data before you **submit** the request. A request can only contain a single file, so if you have multiple files, create a tar or zip of them, and upload that. There are two ways to upload, either using a **SAS URL**, or using the Azure CLI. This example uses the SAS URL.
 ![23 Airlock prepare for upload](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/78539b36-1835-4a6c-b115-65adaaa20eac)
 <br/>
 ![24 Import request approved](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/01dfe44d-f1f2-4013-a320-41ae96aed12d)
 <br/>
 ![25 Get SAS URL for import](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/bacb2dc4-49ed-497c-9e5f-853764382704)
+
+### Uploading data
+
+### Retrieving the data in a workspace VM
