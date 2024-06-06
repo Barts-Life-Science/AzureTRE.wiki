@@ -1,13 +1,13 @@
 # Using your workspace
 
-You access your workspace [via the web](https://sde002.uksouth.cloudapp.azure.com/), once you've been assigned an appropriate role. A workspace consists of several **workspace services**, plus also access to **shared services**, which are shared by all the workspaces in the SDE. The **Workspace Administrator** can manage resources in their own workspaces, but cannot manipulate the shared services. A **Workspace researcher** can use resources, but not create/manipulate them (TBC).
+You access your workspace via the web, once you've been assigned an appropriate role. A workspace consists of several **workspace services**, plus also access to **shared services**, which are shared by all the workspaces in the SDE. The **Workspace Owner** can manage all the resources in their own workspaces, but cannot manipulate the shared services. A **Workspace researcher** can also create and use resources, but can only delete or modify resources they have created themselves.
 
 ## Getting access to the SDE
 
-As of July 2024, the alpha release of the SDE is only open to specific users, contact us if you think you should be among them. If you have been given access to it, you can log in at https://sde002.uksouth.cloudapp.azure.com/, usually using your usual Barts Health credentials, or we may provide direct logins in special cases.
+As of July 2024, the alpha release of the SDE is only open to specific users, [contact us](mailto:bartshealth.researchdatasupport@nhs.net) if you think you should be among them. If you have been given access to it, you can log in at https://sde002.uksouth.cloudapp.azure.com/, usually using your usual Barts Health credentials, or we may provide direct logins in special cases.
 
 ## Resource hierarchy: SDE, Workspace, User
-Within the SDE, resources are grouped into Projects, which then have project-level resources. These project-level resources may also have user-level resources. Projects are hosted in a **workspace**, so both terms refer to the same thing as far as the SDE is concerned.
+Within the SDE, resources for a project are grouped into a Workspace, which has workspace-level resources. These workspace-level resources may also have user-level resources. The terms **project** and **workspace** both refer to the same thing as far as the SDE is concerned.
 
 Some examples of workspace services:
 * **Gitea** is a git repository management system. This should be installed once in each workspace to allow you to use git to share and manage your code.
@@ -15,6 +15,11 @@ Some examples of workspace services:
 * **MySQL** is a standard SQL database service, which, again, probably only needs one deployment per workspace. Each MySQL service can hold multiple databases, each with their own permissions.
 * **Azure Databricks** and **MLflow** are available for machine-learning projects.
 
+At the SDE level, the most important shared services are:
+* **Gitea**. This shared service is useful for mirroring external git repositories into the SDE network space so you can access them from within a workspace. Without this, you have no external access to, for example, github. The access is one way, you cannot use this service to push changes back to github.
+* **Nexus**. This is a [package mirroring repository from Sonatype](https://help.sonatype.com/en/sonatype-nexus-repository.html), which allows you to download packages from [CRAN](https://cran.r-project.org/), [PyPi](https://pypi.org/), and other sources.
+
+**TBD** Document how to use these.
 There are other services available, and new services can be created by building templates for them. If you have a need for a service that's not currently represented, [contact us](mailto:bartshealth.researchdatasupport@nhs.net).
 
 ## Accessing a workspace
@@ -42,11 +47,11 @@ Click the **Create new** button, then select an operating system, Windows or Lin
 
 The next form is practically identical for Windows or Linux machines, only the dropdown options vary. Fill in the obligatory name and description, select an **image** (which specifies which types of software the machine will have, what version of the operating system it runs etc), and a **size**, which specifies the number of CPUs and amount of memory.
 
-You cannot, at this time, specify the size of the disk for the virtual machine. That may be added as a feature later on, [let us know](mailto:bartshealth.researchdatasupport@nhs.net) if you require that functionality.
+You cannot, at this time, specify the size of the disk for the virtual machine. That may be added as a feature later on, [let us know](mailto:bartshealth.researchdatasupport@nhs.net) if you need that capability.
 
 Similarly, the options for VM image and size are currently rather limited. We expect to add options in the future for VMs with GPUs etc, and we are aware of the need to customise images for different use-cases. Again, please [contact us](mailto:bartshealth.researchdatasupport@nhs.net) to let us know your requirements.
 
-Leave the **Shared storage** button selected. This means your VM will have access to storage that exists at the workspace-level, so will persist if you delete your VM. If you only use the VM disk, you will lose everything on it when the VM is destroyed. There's more info on working with data in the [Working with data](Working-with-data) page.
+Leave the **Shared storage** button selected. This means your VM will have access to storage that exists at the workspace-level, so will persist if you delete your VM. If you only use the VM disk, you will lose everything on it when the VM is destroyed. There's more info on that in the [Working with data](Working-with-data) page.
 <img width="648" alt="06 Fill in the parameters" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/4e91ad5f-b913-4c0e-b8b7-91d36732f29d">
 <br/>
 
@@ -60,10 +65,10 @@ The deployment progresses through several stages:
 <img width="1264" alt="07 VM is being created" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/3144bc17-4685-457b-a8c2-15e2b857a773">
 <br/>
 
+The **Operations** tab shows you detail of the deployment steps. The overall progress of the deployment is visible in the top-right in this view. Other buttons are greyed out at this point, and will remain so until the deployment finishes. This typically takes 5-10 minutes, but can take longer sometimes.
 <img width="1348" alt="08 Follow VM creation process" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e683a916-2199-4e47-9f3f-f958afdc17ba">
 <br/>
 
-The **Operations** tab shows you detail of the deployment steps. The overall progress of the deployment is visible in the top-right in this view. Other buttons are greyed out at this point, and will remain so until the deployment finishes. This typically takes 5-10 minutes, but can take longer sometimes.
 <img width="1352" alt="09 VM is there" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/a7879575-e084-4713-a585-4b4684f25327">
 <br/>
 
@@ -71,8 +76,7 @@ Now the VM is fully deployed, it's shown as **running** in the title, and the **
 * **Reset password** - ignore this, you don't need a password to access the VM.
 * **Start** will start the VM if it has been stopped, and
 * **Stop** will stop a running VM.
-You will be charged for your VM all the time it is running. If you know you won't need it for a while (e.g. overnight, weekends, or holidays), it makes sense to **Stop** it when you don't need it, and **Start** it again to save your project budget.
-N.B. we envisage having the ability to auto-shutdown machines which are idle for, say, an hour, but that won't be implemented soon.
+You will be charged for your VM all the time it is running. If you know you won't need it for a while (e.g. overnight, weekends, or holidays), it makes sense to **Stop** it when you don't need it, and **Start** it again to save your project budget.vWe envisage adding the ability to auto-shutdown machines which are idle for, say, an hour, but that isn't available yet.
 <img width="740" alt="10 VM action buttons" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/31bb814e-4284-41f9-999a-be461162a807">
 <br/>
 
@@ -84,12 +88,15 @@ Clicking the **Connect** button takes you to your virtual desktop. In this case,
 <img width="1357" alt="12 Linux Desktop" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/98889395-f338-44bc-bc1d-10ed44b75ca0">
 <br/>
 
-Clicking the **Terminal** icon brings up a terminal window.
+Clicking the **Terminal** icon brings up a terminal window. When you're finished with your session, just close the browser tab. Reconnecting later will bring it back in the same state.
 <img width="917" alt="13 Linux Desktop with terminal" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e3a8d2c1-c29f-4ce4-b60d-dfdcc0e8ffd6">
 <br/>
 
 ## Working with Linux VMs
-
+* Your Linux VM has no direct connectivity to the internet. If you need to update a package, or install new software, you won't be able to do it through the usual channels. Specifically, there's no access to the Ubuntu update site.
+* VMs are not backed up. If you delete a VM, everything on the disk is destroyed, with no possibility of recovering it.
+* On the other hand, stopping and restarting the VM from the **Action** menu does not wipe the contents of your home directory, so is a safe way of saving money when you don't need the VM for a while. *However*, the **/tmp** directory *is* wiped on reboots, so don't store anything there if you want to keep it.
+* The home directory is mounted on the root filesystem, which is not large. If you fill the disk completely, your VM may stop responding, and you may lose access to it, possibly losing your work in the process. For this reason, it's better to work with the shared storage we will configure into your workspace.
 
 
 
