@@ -40,6 +40,7 @@ At this point, if you click away from the form, it will disappear. In that case,
 
 Now open the Azure Storage Explorer. If this is your first time using it, click the **Sign in with Azure** tile, and follow the instructions. Then come back and click **Attach to a resource**, then **Blob container or directory**.
 ![22 1 Storage Explorer](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/df6d5c26-39f5-4f5d-88dd-c74e159c080c)
+<br/>
 ![22 2 Attach to a resource](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/c6aa5785-4d10-4c89-bd97-1a2a41b67574)
 <br/>
 
@@ -47,7 +48,7 @@ Select **Shared access signature URL (SAS)**, and click **Next**, then **Connect
 ![22 3 Enter SAS URL](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e49f1959-ad10-49b4-befa-dcdcdb2a704d)
 <br/>
 
-Use the **Upload** button and select your data file for upload. Leave the parameters at their defaults, and complete the upload. This should then look like this, showing that your file has been successfully uploaded.
+Use the **Upload** button and select your data file for upload. Leave the parameters at their defaults, and complete the upload. The Storage Explorer should then look like this, showing that your file ("pi.txt", in this example) has been successfully uploaded.
 ![22 4 Uploaded file](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/9d87d4ae-10ec-49d7-b222-e5aba15d81c6)
 <br/>
 
@@ -55,13 +56,14 @@ Go back to the airlock form, or re-open it by double-clicking on your request in
 ![23 Airlock prepare for upload](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/78539b36-1835-4a6c-b115-65adaaa20eac)
 <br/>
 
-An email will be sent to the airlock reviewer, who will then use the review process to check your data is safe for upload. They will then approve or deny your request, and you will be notified by email of the result.
+An email will be sent to the airlock reviewer, who will then review your data to check it's safe for upload. They will approve or deny your request, and you will be notified by email of the result.
+<br/>
 ![24 Import request approved](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/01dfe44d-f1f2-4013-a320-41ae96aed12d)
 <br/>
 
 ### Retrieving the data in a workspace VM
 
-If your request has been approved, you can double-click on the request and see the new SAS URL that you can use for downloading the data into your VM. The Azure Storage Explorer is already installed in the workspace VM images, so you can launch it, and use the same method for downloading the file.
+If your request has been approved, you can double-click on the request and see the new SAS URL that you can use for downloading the data into your VM. The Azure Storage Explorer is already installed in the workspace VM images, so you can launch it, and use the same method as above for downloading the file.
 ![25 Get SAS URL for import](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/bacb2dc4-49ed-497c-9e5f-853764382704)
 
 ## Exporting data
