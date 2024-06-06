@@ -30,7 +30,7 @@ A Workspace Administrator can manage all the resources created by any researcher
 You should then be able to [log into the SDE](https://sde002.uksouth.cloudapp.azure.com/), select your workspace, and view/manage/use the resources in your project.
 
 ## Getting help
-**TBD**. For now, just contact us by email.
+**TBD**. For now, just contact us by email at bartshealth.researchdatasupport@nhs.net.
 
 ## Using your workspace
 See [Using your workspace](Using-your-workspace)
