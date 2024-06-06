@@ -6,7 +6,8 @@ This page contains the user documentation for the Barts Health Precision Medicin
 
 A note on terminology: We refer to a **Secure Data Environment** (SDE) and a **Trusted Research Environment** (TRE) interchangeably here. Locally, we prefer the SDE designation, but we're based on a package which calls itself a TRE. To all intents and purposes, they mean the same thing.
 
-### What is it
+## What is a Secure Data Environment?
+
 As the name implies, an SDE is an environment in which data can be analysed securely. This means that there is no direct access to the internet, data cannot be uploaded or downloaded freely. This greatly reduces the possibility of data leaks, accidental or otherwise, and is a requirement for handling sensitive data.
 
 Data can only be put into or extracted from the SDE by one of two routes:
@@ -28,7 +29,7 @@ A Workspace Administrator can manage all the resources created by any researcher
 
 You should then be able to [log into the SDE](https://sde002.uksouth.cloudapp.azure.com/), select your workspace, and view/manage/use the resources in your project.
 
-### Getting help
+## Getting help
 **TBD**. For now, just contact us by email.
 
 ## Using your workspace
