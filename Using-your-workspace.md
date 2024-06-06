@@ -17,14 +17,18 @@ Some examples of workspace services:
 
 There are other services available, and new services can be created by building templates for them. If you have a need for a service that's not currently represented, [contact us](mailto:bartshealth.researchdatasupport@nhs.net).
 
-## Creating resources
+## Accessing a workspace
 When you log into the SDE, your initial view will look something like this. There will be a separate workspace for each project you have access to, in this example, there's only one project.
 <img width="1364" alt="An empty workspace" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e63fccfa-c5df-494c-b521-0ac7e74dd98b">
 
-Click on the project to get the **Project Overview** page.
+
+
+
+
+Click on the workspace to get the **Workspace Overview** page. There are other tabs there you can explore, to get more information about your workspace.
 <img width="1359" alt="01 workspace overview" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/cb37e2e3-530b-4364-b982-0e0a891150c1">
 
-The workspace currently has no services in it. Using the **Create** button on the right will bring up a menu of resources which you can choose from, then you fill in the form with a few parameters, and submit the form. Your workspace resources will then appear here, as you can see in the next screenshot. Here, we see a **Gitea** service, which is still deploying, and a **Guacamole** service, which is ready for use.
+The workspace currently has no services in it. Using the **Create new** button on the right will bring up a menu of resources which you can choose from, then you fill in the form with a few parameters, and submit the form. Your workspace resources will then appear here, as you can see in the next screenshot. Here, we see a **Gitea** service, which is still deploying, and a **Guacamole** service, which is ready for use.
 <img width="1348" alt="03 workspace with services" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/ec7399a8-03da-4e57-ba18-9d3f3eb51e34">
 
 
