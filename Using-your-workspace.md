@@ -93,7 +93,7 @@ Clicking the **Terminal** icon brings up a terminal window. When you're finished
 <br/>
 
 ## Working with Linux VMs
-* Your Linux VM has no direct connectivity to the internet. If you need to update a package, or install new software, you won't be able to do it through the usual channels. Specifically, there's no access to the Ubuntu update site.
+* Your Linux VM has no direct connectivity to the internet. If you need to update a package, or install new software, you can access various mirrors courtesy of the Nexus shared service, but you won't be able to download software from arbitrary sites.
 * VMs are not backed up. If you delete a VM, everything on the disk is destroyed, with no possibility of recovering it.
 * On the other hand, stopping and restarting the VM from the **Action** menu does not wipe the contents of your home directory, so is a safe way of saving money when you don't need the VM for a while. *However*, the **/tmp** directory *is* wiped on reboots, so don't store anything there if you want to keep it.
 * The home directory is mounted on the root filesystem, which is not large. If you fill the disk completely, your VM may stop responding, and you may lose access to it, possibly losing your work in the process. For this reason, it's better to work with the shared storage we will configure into your workspace.
