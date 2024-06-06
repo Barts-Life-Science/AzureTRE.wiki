@@ -48,7 +48,7 @@ Select **Shared access signature URL (SAS)**, and click **Next**, then **Connect
 ![22 3 Enter SAS URL](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e49f1959-ad10-49b4-befa-dcdcdb2a704d)
 <br/>
 
-Use the **Upload** button and select your data file for upload. Leave the parameters at their defaults, and complete the upload. The Storage Explorer should then look like this, showing that your file ("pi.txt", in this example) has been successfully uploaded.
+Use the **Upload** button and select your data file for upload. Leave the parameters at their defaults, and complete the upload. The Storage Explorer should then look like this, showing that your file ("pi.txt", in this example) has been successfully uploaded. You can also drag-and-drop into the Storage Explorer to upload your file that way.
 ![22 4 Uploaded file](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/9d87d4ae-10ec-49d7-b222-e5aba15d81c6)
 <br/>
 
