@@ -20,10 +20,7 @@ There are other services available, and new services can be created by building 
 ## Accessing a workspace
 When you log into the SDE, your initial view will look something like this. There will be a separate workspace for each project you have access to, in this example, there's only one project.
 <img width="1364" alt="An empty workspace" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e63fccfa-c5df-494c-b521-0ac7e74dd98b">
-
-
-
-
+<br/>
 
 Click on the workspace to get the **Workspace Overview** page. There are other tabs there you can explore, to get more information about your workspace.
 <img width="1359" alt="01 workspace overview" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/cb37e2e3-530b-4364-b982-0e0a891150c1">
