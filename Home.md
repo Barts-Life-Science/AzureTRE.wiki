@@ -33,7 +33,7 @@ You should then be able to [log into the SDE](https://sde002.uksouth.cloudapp.az
 **TBD**. For now, just contact us by email at bartshealth.researchdatasupport@nhs.net.
 
 ## Using your workspace
-See [Using your workspace](Using-your-workspace)
+See [[Using your workspace]]
 
 ## Timeline
 The approximate timeline for the SDE development is as follows:
