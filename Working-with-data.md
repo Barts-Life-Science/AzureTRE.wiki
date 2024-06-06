@@ -10,7 +10,7 @@ There are two ways to get data into your workspace, and one way to get data out.
 
 The Airlock metaphor captures the way users can import their own data into their workspace, or export it from it. There is no direct access to allow data to be moved into/out of the workspace storage, instead, someone must review the data in each case, and approve or deny the request.
 
-## Importing data
+### Importing data
 For importing, the workflow looks like this:
 * A researcher creates a request to import data,
 * Then they upload their data to secure storage, as part of the request process,
@@ -18,7 +18,7 @@ For importing, the workflow looks like this:
 * An **Airlock Manager**, who is appointed per project, will review the request, and approve or deny it.
 * If approved, the researcher will then receive an email with a secure URL to allow them to retrieve data from the workspace, using a VM within the workspace.
 
-### Creating an airlock request
+#### Creating an airlock request
 As a pre-requisite, you need either to have the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) installed on your laptop, or to have the [Azure Storage Explorer](https://azure.microsoft.com/en-us/products/storage/storage-explorer) installed. This example shows the workflow using the Storage Explorer, using the CLI is more self-explanatory, assuming you're familiar with it.
 
 In your workspace, in the sidebar on the left, there's an **Airlock** button. Click that, and you'll see the Airlock landing page. In this example, there are no requests yet. Click the **New request** button to create one.
@@ -61,10 +61,10 @@ An email will be sent to the airlock reviewer, who will then review your data to
 ![24 Import request approved](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/01dfe44d-f1f2-4013-a320-41ae96aed12d)
 <br/>
 
-### Retrieving the data in a workspace VM
+#### Retrieving the data in a workspace VM
 
 If your request has been approved, you can double-click on the request and see the new SAS URL that you can use for downloading the data into your VM. The Azure Storage Explorer is already installed in the workspace VM images, so you can launch it, and use the same method as above for downloading the file.
 ![25 Get SAS URL for import](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/bacb2dc4-49ed-497c-9e5f-853764382704)
 
-## Exporting data
+### Exporting data
 The export process is entirely analogous, simply starting from the workspace VM with the upload of a (possibly tarred or zipped) file.
