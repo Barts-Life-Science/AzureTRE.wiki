@@ -17,7 +17,7 @@ Some examples of workspace services:
 
 At the SDE level, the most important shared services are:
 * **Gitea**. This shared service is useful for mirroring external git repositories into the SDE network space so you can access them from within a workspace. Without this, you have no external access to, for example, github. The access is one way, you cannot use this service to push changes back to github.
-* **Nexus**. This is a [package mirroring repository from Sonatype](https://help.sonatype.com/en/sonatype-nexus-repository.html), which allows you to download packages from [CRAN](https://cran.r-project.org/), [PyPi](https://pypi.org/), and other sources.
+* **Nexus**. This is a [package mirroring repository from Sonatype](https://help.sonatype.com/en/sonatype-nexus-repository.html), which allows you to download packages from [CRAN](https://cran.r-project.org/), [PyPi](https://pypi.org/), Ubuntu mirrors, and other sources.
 
 **TBD** Document how to use these.
 There are other services available, and new services can be created by building templates for them. If you have a need for a service that's not currently represented, [contact us](mailto:bartshealth.researchdatasupport@nhs.net).
