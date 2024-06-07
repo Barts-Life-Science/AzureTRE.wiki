@@ -63,11 +63,13 @@ The deployment progresses through several stages:
 * **pending** means the deployment is queued, but hasn't yet started
 * **deploying** means the resource is being constructed
 * **running** means the deployment succeeded
-* Other states exist, such as **failed**, or **updating**, we don't go into those here.
+
+Other states exist, such as **failed**, or **updating**, we don't go into those here.
 <img width="1264" alt="07 VM is being created" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/3144bc17-4685-457b-a8c2-15e2b857a773">
 <br/>
 
 The **Operations** tab shows you detail of the deployment steps. The overall progress of the deployment is visible in the top-right in this view. Other buttons are greyed out at this point, and will remain so until the deployment finishes. This typically takes 5-10 minutes, but can take longer sometimes.
+
 <img width="1348" alt="08 Follow VM creation process" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e683a916-2199-4e47-9f3f-f958afdc17ba">
 <br/>
 
@@ -78,19 +80,24 @@ Now the VM is fully deployed, it's shown as **running** in the title, and the **
 * **Reset password** - ignore this, you don't need a password to access the VM.
 * **Start** will start the VM if it has been stopped, and
 * **Stop** will stop a running VM.
-You will be charged for your VM all the time it is running. If you know you won't need it for a while (e.g. overnight, weekends, or holidays), it makes sense to **Stop** it when you don't need it, and **Start** it again to save your project budget.vWe envisage adding the ability to auto-shutdown machines which are idle for, say, an hour, but that isn't available yet.
+
+You will be charged for your VM all the time it is running. If you know you won't need it for a while (e.g. overnight, weekends, or holidays), it makes sense to **Stop** it when you don't need it, and **Start** it again to save your project budget. We envisage adding the ability to auto-shutdown machines which are idle for, say, an hour, but that isn't available yet.
+
 <img width="740" alt="10 VM action buttons" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/31bb814e-4284-41f9-999a-be461162a807">
 <br/>
 
 Once the VM is fully booted, the Guacamole page will look like this. The VM is shown, with a **Connect** button, which will launch a new browser window connected to your VM.
+
 <img width="809" alt="11 Guacamole with booted VM" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/63f8c823-3d1b-4b52-828c-68b2ae22af02">
 <br/>
 
 Clicking the **Connect** button takes you to your virtual desktop. In this case, it's Ubuntu. You can hover over the icons for help on each.
+
 <img width="1357" alt="12 Linux Desktop" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/98889395-f338-44bc-bc1d-10ed44b75ca0">
 <br/>
 
 Clicking the **Terminal** icon brings up a terminal window. When you're finished with your session, just close the browser tab. Reconnecting later will bring it back in the same state.
+
 <img width="917" alt="13 Linux Desktop with terminal" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e3a8d2c1-c29f-4ce4-b60d-dfdcc0e8ffd6">
 <br/>
 
