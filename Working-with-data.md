@@ -68,3 +68,10 @@ If your request has been approved, you can double-click on the request and see t
 
 ### Exporting data
 The export process is entirely analogous, simply starting from the workspace VM with the upload of a (possibly tarred or zipped) file.
+
+## Shared Storage
+There's also the possibility of using **shared storage** to share files between multiple VMs. E.g., if you have a Windows VM and a Linux VM, so you can use OS-specific tools, you may want to share your data between those machines.
+
+A workspace can be configured with shared storage, or without. By default, we will configure a reasonable amount of shared storage for you, though if you know of specific needs, let us know.
+
+We're still working out the details of how shared storage access works, so watch this space for more news.
