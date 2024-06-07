@@ -4,7 +4,9 @@ You access your workspace via the web, once you've been assigned an appropriate 
 
 ## Getting access to the SDE
 
-As of July 2024, the alpha release of the SDE is only open to specific users, [contact us](mailto:bartshealth.researchdatasupport@nhs.net) if you think you should be among them. If you have been given access to it, you can log in at https://sde002.uksouth.cloudapp.azure.com/, usually using your usual Barts Health credentials, or we may provide direct logins in special cases.
+As of July 2024, the alpha release of the SDE is only open to specific users, [contact us](mailto:bartshealth.researchdatasupport@nhs.net) if you think you should be among them. If you have been given access to it, you can log in at https://sde002.uksouth.cloudapp.azure.com/, using your credentials. These will either be:
+* Your usual Barts Health credentials that you would use to log into your laptop or VDI. Generally your desktop login @ bartshealthnhs.uk and password (e.g.,  SmithJ@bartshealthnhs.uk)
+* Dedicated credentials to access Precision Medicine related services (e.g., SmithJ@BHPrecisionMedicine.onmicrosoft.com).
 
 ## Resource hierarchy: SDE, Workspace, User
 Within the SDE, resources for a project are grouped into a Workspace, which has workspace-level resources. These workspace-level resources may also have user-level resources. The terms **project** and **workspace** both refer to the same thing as far as the SDE is concerned.
