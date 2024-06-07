@@ -9,16 +9,16 @@ As of July 2024, the alpha release of the SDE is only open to specific users, [c
 * Dedicated credentials to access Precision Medicine related services (e.g., SmithJ@BHPrecisionMedicine.onmicrosoft.com).
 
 ## Resource hierarchy: SDE, Workspace, User
-Within the SDE, resources for a project are grouped into a Workspace, which has workspace-level resources. These workspace-level resources may also have user-level resources. The terms **project** and **workspace** both refer to the same thing as far as the SDE is concerned.
+Within the SDE, resources for a project are grouped into a Workspace, which has workspace-level resources. These workspace-level resources may also have user-level resources. The terms **project** and **workspace** both refer to the same thing as far as the SDE is concerned. You will **not** have access to any other workspaces and their resources - this is a key feature of the SDE architecture - even if you already have access to that workspace.
 
 Some examples of workspace services:
-* **Gitea** is a git repository management system. This should be installed once in each workspace to allow you to use git to share and manage your code.
+* **Gitea** is a git repository management system. This should be installed once in each workspace to allow all Users in that workspace to use Git to share and manage your code within that workspace. Changes you make in this Git will need to be exported through the Airlock to be used elsewere.
 * **Apache Guacamole** is a virtual desktop management system. This allows you to create virtual machines (Linux or Windows), and then get a virtual desktop to access them. Guacamole itself is a project-level resource, so you only need one per workspace, but the VMs created in it are specific to the user, so they are a user-level resource, not shared among multiple users.
 * **MySQL** is a standard SQL database service, which, again, probably only needs one deployment per workspace. Each MySQL service can hold multiple databases, each with their own permissions.
 * **Azure Databricks** and **MLflow** are available for machine-learning projects.
 
 At the SDE level, the most important shared services are:
-* **Gitea**. This shared service is useful for mirroring external git repositories into the SDE network space so you can access them from within a workspace. Without this, you have no external access to, for example, github. The access is one way, you cannot use this service to push changes back to github.
+* **Gitea**. This shared service is useful for mirroring external Git repositories into the SDE network space so you can access them from within a workspace. Without this, you have no external access to, for example, GitHub. The access is one way, you cannot use this service to push changes back to GitHub.
 * **Nexus**. This is a [package mirroring repository from Sonatype](https://help.sonatype.com/en/sonatype-nexus-repository.html), which allows you to download packages from [CRAN](https://cran.r-project.org/), [PyPi](https://pypi.org/), Ubuntu mirrors, and other sources.
 
 **TBD** Document how to use these.
