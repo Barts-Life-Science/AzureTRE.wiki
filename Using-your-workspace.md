@@ -18,8 +18,8 @@ Some examples of workspace services:
 * **Azure Databricks** and **MLflow** are available for machine-learning projects.
 
 At the SDE level, the most important shared services are:
-* **Gitea**. This shared service is useful for mirroring external Git repositories into the SDE network space so you can access them from within a workspace. Without this, you have no external access to, for example, GitHub. The access is one way, you cannot use this service to push changes back to GitHub.
-* **Nexus**. This is a [package mirroring repository from Sonatype](https://help.sonatype.com/en/sonatype-nexus-repository.html), which allows you to download packages from [CRAN](https://cran.r-project.org/), [PyPi](https://pypi.org/), Ubuntu mirrors, and other sources.
+* **Gitea**. This shared service is useful for mirroring external Git repositories into the SDE network space so you can access them from within a workspace. Without this, you have no external access to, for example, GitHub. The access is one way, you cannot use this service to push changes back to GitHub. Access to this service can be provided by raising a [support issue](https://github.com/Barts-Life-Science/Support) and identifying the GitHub repositories that need to be mirrored.
+* **Nexus**. This is a [package mirroring repository from Sonatype](https://help.sonatype.com/en/sonatype-nexus-repository.html), which allows you to download packages from [CRAN](https://cran.r-project.org/), [PyPi](https://pypi.org/), Ubuntu mirrors, and other sources. If you wish to access a package repository that is not currently mirrored then please raise a [support issue](https://github.com/Barts-Life-Science/Support).
 
 **TBD** Document how to use these.
 There are other services available, and new services can be created by building templates for them. If you have a need for a service that's not currently represented, [contact us](mailto:bartshealth.researchdatasupport@nhs.net).
