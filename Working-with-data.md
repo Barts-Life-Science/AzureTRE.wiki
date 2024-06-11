@@ -72,6 +72,8 @@ The export process is entirely analogous, simply starting from the workspace VM 
 ## Shared Storage
 There's also the possibility of using **shared storage** to share files between multiple VMs. E.g., if you have a Windows VM and a Linux VM, so you can use OS-specific tools, you may want to share your data between those machines.
 
-A workspace can be configured with shared storage, or without. By default, we will configure a reasonable amount of shared storage for you, though if you know of specific needs, let us know.
+A workspace can be configured with shared storage, or without. By default, we will configure a reasonable amount of shared storage for you, though if you know of specific needs, let us know. Shared storage is valuable because it will outlive the individual VMs, if you create a file on shared storage on a VM, delete the VM, then create a new VM, it will find the file still there.
 
-We're still working out the details of how shared storage access works, so watch this space for more news.
+On Windows VMs, the shared storage should be mounted on the `Z:` drive. On Linux VMs, the shared storage is mounted under the `/shared-storage` folder.
+
+The files in this folder are always owned by the currently logged-in user, whichever OS you're using, even if you're using multiple machines, so there's no concept (yet) of a proper multi-user filesystem.
