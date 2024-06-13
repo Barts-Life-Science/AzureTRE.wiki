@@ -107,13 +107,6 @@ Clicking the **Terminal** icon brings up a terminal window. When you're finished
 * On the other hand, stopping and restarting the VM from the **Action** menu does not wipe the contents of your home directory, so is a safe way of saving money when you don't need the VM for a while. *However*, the **/tmp** directory *is* wiped on reboots, so don't store anything there if you want to keep it.
 * The home directory is mounted on the root filesystem, which is not large. If you fill the disk completely, your VM may stop responding, and you may lose access to it, possibly losing your work in the process. For this reason, it's better to work with the shared storage we will configure into your workspace.
 
-
-
-
-## Importing data to the TRE
-
-## Exporting data from the TRE
-
 ## More details about workspaces
 
 ## Considerations for workspace managers
