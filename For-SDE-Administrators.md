@@ -39,6 +39,22 @@ Then click **Submit**, and sit back while the workspace is created. This can tak
 ### Installing Guacamole
 
 ### Enabling the airlock mechanism
-Once a workspace exists, it needs to be coupled to the Airlock Review workspace so it can use it to import or export data. This can't be done at the time you create the workspace, because it needs information that doesn't exist at that point, namely, the ID of the Apache Guacamole service running in the workspace.
+Once a workspace exists, it needs to be coupled to the Airlock Review workspace so it can use it to import or export data. This needs a few items of information:
+* The ID of the **Airlock review** workspace
+* The ID of the **Guacamole** service in the Airlock review workspace
+* The ID of the **Guacamole** service in _this_ workspace
+* The names of the review-VM templates
 
-To enable the airlock, then, go into your workspace, and on the **Overview** tab, click **Update**, on the top-left of the page. The **Update** button allows you to change some of the parameters of your workspace on the fly, and the one you want is to check the **Configure Review VMs**, which then opens a new submenu for you to fill in.
+All of this could be derived on the fly at the time an airlock request is made, and we will automate it to that point, but until then, this is the procedure to follow. To get the ID of the Airlock review workspace, and the Guacamole service, just click on the small 'i' icon on the tile for each object. E.g, here you can see that the Airlock workspace ID is _4bae9185-9151-47£7-bc9c-b3c109fba005_.
+
+<img width="337" alt="1002 get airlock review workspace ID" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/c7d44de1-22a8-4141-96a0-fe227463d642">
+
+Then, go into your workspace, and on the **Overview** tab, click **Update**, on the top-left of the page. The **Update** button allows you to change some of the parameters of your workspace on the fly, and the one you want is to check the **Configure Review VMs**, which then opens a new submenu for you to fill in:
+
+<img width="573" alt="1004 updating workspace for airlock" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/53cff9dd-2981-46c2-9d48-a2268c8dea8d">
+
+The **Import Review Workspace ID* is the Airlock workspace ID. The **Import Review Workspace Service ID** is the ID of the Guacamole service in that workspace. The **Export Review Workspace Service ID** is the ID of the Guacamole service in the workspace you're updating.
+
+You also need the template names of the import and export VMs. These are **tre-service-guacamole-import-reviewvm** and **tre-service-guacamole-export-reviewvm**, respectively.
+
+Once the form is filled in, click **Submit**, and wait for the wheels to turn.
