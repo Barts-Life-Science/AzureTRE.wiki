@@ -37,6 +37,13 @@ Leave the **App Service Plan SKU**, **Address space size**, and **Workspace Auth
 Then click **Submit**, and sit back while the workspace is created. This can take several minutes, or longer, if the TRE is busy elsewhere.
 
 ### Installing Guacamole
+Every workspace is likely to need Guacamole, the remote desktop service, to allow access to VMs. It's also essential for exporting data from the workspace via the airlock mechanism.
+
+To create the service, click **Create new** in the workspace Overview, and select **Apache Guacamole - Virtual Desktop Service**. Fill in the form, which comes down to choosing whether or not to disable Copy/Paste between the desktop and the workspace. Clearly, allowing copy/paste between the two environments is a breach of security, allowing unmonitored transfer of data to/from the workspace. However, for some use-cases, this may be acceptable. That has to be decided on a case by case basis for each project.
+
+For projects that are handling sensitive data, however, you will need to check the boxes that disable copy and paste. Note that copy/paste will still be allowed between resources within the virtual desktop, but not between the virtual desktop and your laptop.
+
+<img width="574" alt="1010 Guacamole" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/bbf049a0-fa7f-48ad-9d1d-25e8642c4263">
 
 ### Enabling the airlock mechanism
 Once a workspace exists, it needs to be coupled to the Airlock Review workspace so it can use it to import or export data. This needs a few items of information:
