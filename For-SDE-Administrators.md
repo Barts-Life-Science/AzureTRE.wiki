@@ -1,11 +1,12 @@
 # Introduction
 
 SDE Administrators have to take care of a number of things:
-* User and Project management
+* Project management
+* User management
 * Resource management in Azure
 * Upgrades & security
 
-## User and Project management
+## Project management
 This consists of setting up project workspaces and assigning users to them. There are currently four workspace templates available:
 * Unrestricted Workspace
 * Airlock Import Review Workspace
@@ -39,7 +40,7 @@ Then click **Submit**, and sit back while the workspace is created. This can tak
 ### Installing Guacamole
 Every workspace is likely to need Guacamole, the remote desktop service, to allow access to VMs. It's also essential for exporting data from the workspace via the airlock mechanism.
 
-To create the service, click **Create new** in the workspace Overview, and select **Apache Guacamole - Virtual Desktop Service**. Fill in the form, which comes down to choosing whether or not to disable Copy/Paste between the desktop and the workspace. Clearly, allowing copy/paste between the two environments is a breach of security, allowing unmonitored transfer of data to/from the workspace. However, for some use-cases, this may be acceptable. That has to be decided on a case by case basis for each project.
+To create the service, click **Create new** in the workspace Overview, and select **Apache Guacamole - Virtual Desktop Service**. Fill in the form, which comes down to choosing whether or not to disable Copy/Paste between the desktop and the workspace. Clearly, allowing copy/paste between the two environments is a breach of security, allowing unmonitored transfer of data to/from the workspace. However, for some use-cases, this may be acceptable. That has to be decided on a case by case basis for each project. If in doubt, disable it.
 
 For projects that are handling sensitive data, however, you will need to check the boxes that disable copy and paste. Note that copy/paste will still be allowed between resources within the virtual desktop, but not between the virtual desktop and your laptop.
 
@@ -65,3 +66,7 @@ The **Import Review Workspace ID** is the Airlock workspace ID. The **Import Rev
 You also need the template names of the import and export VMs. These are **tre-service-guacamole-import-reviewvm** and **tre-service-guacamole-export-reviewvm**, respectively.
 
 Once the form is filled in, click **Submit**, and wait for the wheels to turn.
+
+## User management
+## Resource management in Azure
+## Upgrades & security
