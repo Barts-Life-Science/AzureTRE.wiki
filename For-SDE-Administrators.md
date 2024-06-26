@@ -1,6 +1,6 @@
 # Introduction
 
-SDE Administrators have to take care of a number of things:
+SDE Administrators (currently Steven and Tony) have to take care of a number of things:
 * Project management
 * User management
 * Resource management in Azure
