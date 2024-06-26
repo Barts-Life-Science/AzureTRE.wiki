@@ -53,7 +53,7 @@ Then, go into your workspace, and on the **Overview** tab, click **Update**, on 
 
 <img width="573" alt="1004 updating workspace for airlock" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/53cff9dd-2981-46c2-9d48-a2268c8dea8d">
 
-The **Import Review Workspace ID* is the Airlock workspace ID. The **Import Review Workspace Service ID** is the ID of the Guacamole service in that workspace. The **Export Review Workspace Service ID** is the ID of the Guacamole service in the workspace you're updating.
+The **Import Review Workspace ID** is the Airlock workspace ID. The **Import Review Workspace Service ID** is the ID of the Guacamole service in that workspace. The **Export Review Workspace Service ID** is the ID of the Guacamole service in the workspace you're updating.
 
 You also need the template names of the import and export VMs. These are **tre-service-guacamole-import-reviewvm** and **tre-service-guacamole-export-reviewvm**, respectively.
 
