@@ -35,3 +35,10 @@ Fill in the name and description. The **Shared Storage Quota** is optional, but 
 Leave the **App Service Plan SKU**, **Address space size**, and **Workspace Authentication Type** options at their defaults, as well as the checkboxes below them. We haven't yet experimented with all these options to understand their significance.
 
 Then click **Submit**, and sit back while the workspace is created. This can take several minutes, or longer, if the TRE is busy elsewhere.
+
+### Installing Guacamole
+
+### Enabling the airlock mechanism
+Once a workspace exists, it needs to be coupled to the Airlock Review workspace so it can use it to import or export data. This can't be done at the time you create the workspace, because it needs information that doesn't exist at that point, namely, the ID of the Apache Guacamole service running in the workspace.
+
+To enable the airlock, then, go into your workspace, and on the **Overview** tab, click **Update**, on the top-left of the page. The **Update** button allows you to change some of the parameters of your workspace on the fly, and the one you want is to check the **Configure Review VMs**, which then opens a new submenu for you to fill in.
