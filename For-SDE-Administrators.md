@@ -68,5 +68,21 @@ You also need the template names of the import and export VMs. These are **tre-s
 Once the form is filled in, click **Submit**, and wait for the wheels to turn.
 
 ## User management
+Once a workspace is created, the **TRE Admin** has to allocate users to roles in that workspace. The three roles available at present are:
+* **Workspace Admin** - the project manager, with full rights on that workspace, but only on the workspace, not the SDE
+* **Workspace Researcher** - someone who uses the workspace, and can create user-level resources, but cannot configure the workspace itself, or create shared workspace resources
+* **Airlock Manager** - someone who approves or denies data import/export requests. This is someone from the PM team, and must _not_ be a project member, or they can create and approve their own import/export requests.
+
+The users in the project first need to have their accounts registered in the PMP SDE tenancy in Azure. Once their accounts are created in Azure, they can be allocated roles. This is done by assigning them a role in the _App registration_ for their workspace resource group. Log in to the Azure portal and select **App registrations** from the home page. If it isn't there, type _App registration_ in the search bar.
+![2000 app registrations](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/baaeb085-5566-448b-9170-2c89937ab282)
+
+In the App Registrations window, search for the app for your workspace. Al SDE workspaces will follow the format **{SDE_NAME}-ws-{last-four-digits-of-workspace-id}**. You get the workspace ID from the SDE portal, either from the SDE portal home page and clicking on the blue 'i' in the circle in the tile for your workspace (as for workspace services, above), or from the workspace landing page, in the **Details** tab. In this example, you see my workspace ID ends in **5da9**, so the app registration I want is **sde002-ws-5da9**.
+
+
+![2002 workspace id from details tab](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/d5776355-5466-4377-9e99-591f9a7b889d)
+
+![2001 select app registration](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/40e8d9d0-f7f9-40f9-926b-9191d4f43420)
+
+
 ## Resource management in Azure
 ## Upgrades & security
