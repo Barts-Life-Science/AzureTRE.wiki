@@ -95,6 +95,10 @@ Click **None selected** under **Select a role**, then choose _one_ role, and sel
 
 Once the user(s) or group(s) and role have been selected, you can **Assign** them.
 
+In addition to the workspace-specific role, the user will need to be granted the **TRE User** role on the API application , which in our case is called **sde002 API**. The exact same procedure does the trick.
+
 That's all there is to it. If the user has trouble seeing the right view in the SDE portal after that, they should refresh their credentials (log out/in again, try in a private browser window, wait a few hours, the usual stuff).
 
 Note that the **Workspace Owner** role is not a superset of the **Workspace Researcher**, so owners should be given the researcher role too.
+
+To disable a user from accessing a workspace, simply remove their registration for a given workspace application. To disable them from accessing any part of the SDE, remove them from the **sde002 API** application.
