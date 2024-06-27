@@ -78,11 +78,26 @@ The users in the project first need to have their accounts registered in the PMP
 
 In the App Registrations window, search for the app for your workspace. Al SDE workspaces will follow the format **{SDE_NAME}-ws-{last-four-digits-of-workspace-id}**. You get the workspace ID from the SDE portal, either from the SDE portal home page and clicking on the blue 'i' in the circle in the tile for your workspace (as for workspace services, above), or from the workspace landing page, in the **Details** tab. In this example, you see my workspace ID ends in **5da9**, so the app registration I want is **sde002-ws-5da9**.
 
-
 ![2002 workspace id from details tab](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/d5776355-5466-4377-9e99-591f9a7b889d)
 
 ![2001 select app registration](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/40e8d9d0-f7f9-40f9-926b-9191d4f43420)
 
+Select your application, then select the **Managed application in local directory** link.
+![2003 managed application](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/b40435e4-1f4f-4e05-b7b6-362ea9f4c54d)
+
+Then click on the **Assign users and groups** tile, then **+ Add user/group**, at the top of the screen.
+
+Click **None selected** under **Users and groups**, search for the user or users you want to assign, and select them all. Click the **Select** button at the bottom.
+
+Click **None selected** under **Select a role**, then choose _one_ role, and select it. You can't assign a user to multiple roles at the same time.
+
+![2004 select role](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e7a71efb-bd5b-4a59-879d-fe1a6414dace)
+
+Once the user(s) or group(s) and role have been selected, you can **Assign** them.
+
+That's all there is to it. If the user has trouble seeing the right view in the SDE portal after that, they should refresh their credentials (log out/in again, try in a private browser window, wait a few hours, the usual stuff).
+
+Note that the **Workspace owner** role is not a superset of the **Workspace researcher**, so owners should be given the researcher role too.
 
 ## Resource management in Azure
 ## Upgrades & security
