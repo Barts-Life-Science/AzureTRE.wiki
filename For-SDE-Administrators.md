@@ -69,7 +69,7 @@ Once the form is filled in, click **Submit**, and wait for the wheels to turn.
 
 ## User management
 Once a workspace is created, the **TRE Admin** has to allocate users to roles in that workspace. The three roles available at present are:
-* **Workspace Admin** - the project manager, with full rights on that workspace, but only on the workspace, not the SDE
+* **Workspace Owner** - the project manager, with full rights on that workspace, but only on the workspace, not the SDE
 * **Workspace Researcher** - someone who uses the workspace, and can create user-level resources, but cannot configure the workspace itself, or create shared workspace resources
 * **Airlock Manager** - someone who approves or denies data import/export requests. This is someone from the PM team, and must _not_ be a project member, or they can create and approve their own import/export requests.
 
@@ -97,7 +97,4 @@ Once the user(s) or group(s) and role have been selected, you can **Assign** the
 
 That's all there is to it. If the user has trouble seeing the right view in the SDE portal after that, they should refresh their credentials (log out/in again, try in a private browser window, wait a few hours, the usual stuff).
 
-Note that the **Workspace owner** role is not a superset of the **Workspace researcher**, so owners should be given the researcher role too.
-
-## Resource management in Azure
-## Upgrades & security
+Note that the **Workspace Owner** role is not a superset of the **Workspace Researcher**, so owners should be given the researcher role too.
