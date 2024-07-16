@@ -18,6 +18,10 @@ For importing, the workflow looks like this:
 * An **Airlock Manager**, who is appointed per project, will review the request, and approve or deny it.
 * If approved, the researcher will then receive an email with a secure URL to allow them to retrieve data from the workspace, using a VM within the workspace.
 
+Note that there are **two important restrictions** on importing/exporting data:
+1. You can only import or export a single file at a time. If you want to transfer multiple files, you can always zip them together, that's fine.
+1. The file is currently limited to a maximum size of 2 GB, because of the requirements to scan it for malware with Azure Defender for Cloud. If you have data larger than 2 GB, either break it into several smaller requests, or contact us to find a solution for you.
+
 #### Creating an airlock request
 As a pre-requisite, you need either to have the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) installed on your laptop, or to have the [Azure Storage Explorer](https://azure.microsoft.com/en-us/products/storage/storage-explorer) installed. This example shows the workflow using the Storage Explorer, using the CLI is more self-explanatory, assuming you're familiar with it.
 
