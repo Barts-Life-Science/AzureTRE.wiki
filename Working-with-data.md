@@ -57,7 +57,7 @@ and then **Blob container or directory**.
 ![22 2 Attach to a resource](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/c6aa5785-4d10-4c89-bd97-1a2a41b67574)
 <br/>
 
-Select **Shared access signature URL (SAS)**, and click **Next**, then **Connect**.
+Select **Shared access signature URL (SAS)**, paste in the URL from your request, click **Next**, then **Connect**.
 ![22 3 Enter SAS URL](https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/e49f1959-ad10-49b4-befa-dcdcdb2a704d)
 <br/>
 
