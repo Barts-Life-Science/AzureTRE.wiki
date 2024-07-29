@@ -39,6 +39,8 @@ Not yet, but that's also a feature we realise people may want.
 ### How can I minimise costs of my workspace?
 The bare workspace doesn't cost much, so there's not much point in trying to save money at the workspace level. The workspace resources, however, can cost more. If a resource looks to be expensive, and you know you're not going to use it for some time, you can 'Disable' it from the resource menu. When you need it again, just re-'Enable' it. Resources can be disabled at the service level (e.g., Guacamole), or at the individual resource level.
 
+For virtual machines, however, the process is more complicated. You first need to go to the **Actions** menu and select **Stop**, before disabling. If you omit this step, the VM stays running, and continues to incur costs. When you want to use the VM again, enable it, then choose **Start** from the **Actions** menu.
+
 Disabling and re-enabling can take some time, up to 10 minutes or more, so be patient. 
 
 ## Team management
