@@ -5,6 +5,7 @@ SDE Administrators (currently Steven and Tony) have to take care of a number of 
 * User management
 * Resource management in Azure
 * Upgrades & security
+* Managing SDE Administrators
 
 ## Project management
 This consists of setting up project workspaces and assigning users to them. There are currently four workspace templates available:
@@ -19,7 +20,7 @@ N.B. We will eventually remove this workspace, or otherwise limit access to it.
 
 The **Airlock Import Review Workspace** is, as it's name implies, only used for reviewing data import/export requests, for all other workspaces. Nobody needs to access this workspace to carry out their work, not even the Airlock Manager who approves or rejects import/export requests. The workspace resources are handled entirely automatically in response to the import/export request workflows triggered in other workspaces.
 
-Only one Airlock Import Review Workspace is needed per SDE.
+Only one Airlock Import Review Workspace is needed per SDE. Users never access this workspace directly, nor to Airlock Managers, all access is managed via the airlock mechanism, transparently.
 
 The **Base Workspace** is the one most projects will need. This has all the functionality of the TRE accessible to it, and the only way to infiltrate or exfiltrate data is to use the airlock request mechanism.
 
@@ -47,7 +48,7 @@ For projects that are handling sensitive data, however, you will need to check t
 <img width="574" alt="1010 Guacamole" src="https://github.com/Barts-Life-Science/AzureTRE/assets/153200306/bbf049a0-fa7f-48ad-9d1d-25e8642c4263">
 
 ### Enabling the airlock mechanism
-Once a workspace exists, it needs to be coupled to the Airlock Review workspace so it can use it to import or export data. This needs a few items of information:
+Once a workspace exists, it needs to be coupled to the Airlock Review workspace so it can use it to import or export data. This needs a few bits of information:
 * The ID of the **Airlock review** workspace
 * The ID of the **Guacamole** service in the Airlock review workspace
 * The ID of the **Guacamole** service in _this_ workspace
@@ -66,6 +67,8 @@ The **Import Review Workspace ID** is the Airlock workspace ID. The **Import Rev
 You also need the template names of the import and export VMs. These are **tre-service-guacamole-import-reviewvm** and **tre-service-guacamole-export-reviewvm**, respectively.
 
 Once the form is filled in, click **Submit**, and wait for the wheels to turn.
+
+Tip: I keep a file with the UIDs and template names on my machine, so I can copy/paste them when I create a new workspace. If you click away from the form within the browser while entering information, it will be lost, so you'll want to keep the form open until you're done.
 
 ## User management
 Once a workspace is created, the **TRE Admin** has to allocate users to roles in that workspace. The three roles available at present are:
@@ -95,10 +98,13 @@ Click **None selected** under **Select a role**, then choose _one_ role, and sel
 
 Once the user(s) or group(s) and role have been selected, you can **Assign** them.
 
-In addition to the workspace-specific role, the user will need to be granted the **TRE User** role on the API application , which in our case is called **sde002 API**. The exact same procedure does the trick.
+In addition to the workspace-specific role, all users will need to be granted the **TRE User** role on the API application , which in our case is called **sde002 API**. The exact same procedure does the trick.
 
 That's all there is to it. If the user has trouble seeing the right view in the SDE portal after that, they should refresh their credentials (log out/in again, try in a private browser window, wait a few hours, the usual stuff).
 
 Note that the **Workspace Owner** role is not a superset of the **Workspace Researcher**, so owners should be given the researcher role too.
 
 To disable a user from accessing a workspace, simply remove their registration for a given workspace application. To disable them from accessing any part of the SDE, remove them from the **sde002 API** application.
+
+## Managing SDE Administrators
+To grant someone the SDE Administrator role, use the same procedure as for adding a user to a workspace, but instead, add them to the **{SDE_NAME} API** application - so **sde002 API** for the Alpha release, for example. Give the user the **TRE Administrators** to grant them full rights on the SDE.
