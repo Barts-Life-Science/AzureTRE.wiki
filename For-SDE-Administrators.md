@@ -3,8 +3,8 @@
 SDE Administrators (currently Steven and Tony) have to take care of a number of things:
 * Project management
 * User management
-* Resource management in Azure
-* Upgrades & security
+<!--* Resource management in Azure
+* Upgrades & security-->
 * Managing SDE Administrators
 
 ## Project management
@@ -70,6 +70,8 @@ Once the form is filled in, click **Submit**, and wait for the wheels to turn.
 
 Tip: I keep a file with the UIDs and template names on my machine, so I can copy/paste them when I create a new workspace. If you click away from the form within the browser while entering information, it will be lost, so you'll want to keep the form open until you're done.
 
+This is a very clunky procedure, and needs repeating if either the workspace Guacamole service or anything about the Airlock Notifier workspace is replaced. We plan to streamline this eventually.
+
 ## User management
 Once a workspace is created, the **TRE Admin** has to allocate users to roles in that workspace. The three roles available at present are:
 * **Workspace Owner** - the project manager, with full rights on that workspace, but only on the workspace, not the SDE
@@ -107,4 +109,4 @@ Note that the **Workspace Owner** role is not a superset of the **Workspace Rese
 To disable a user from accessing a workspace, simply remove their registration for a given workspace application. To disable them from accessing any part of the SDE, remove them from the **sde002 API** application.
 
 ## Managing SDE Administrators
-To grant someone the SDE Administrator role, use the same procedure as for adding a user to a workspace, but instead, add them to the **{SDE_NAME} API** application - so **sde002 API** for the Alpha release, for example. Give the user the **TRE Administrators** to grant them full rights on the SDE.
+To grant someone the SDE Administrator role, use the same procedure as for adding a user to a workspace, but instead, add them to the "**{SDE_NAME} API**" application - so "**sde002 API**" for the Alpha release, for example. Give the user the **TRE Administrators** to grant them full rights on the SDE.
