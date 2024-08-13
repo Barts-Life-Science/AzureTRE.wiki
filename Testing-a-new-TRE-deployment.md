@@ -1,14 +1,20 @@
 # Testing a new SDE deployment
 
 There are several things to test with a new SDE, and they have to happen in the right order. A minimal plan looks something like this:
-* Deploy the SDE
-  * Deploy all workspace and service templates
+* Deploy the SDE - follow the documentation in the repository for now
   * Ensure the firewall is deployed (normally as part of the basic deployment)
-  * Deploy a shared certificate service for Nexus
-  * Deploy the Nexus shared service
+  * Deploy all workspace and service templates ('make bundle-publish-register-all')
+These steps happen from the build environment, manually with the 'Makefile' at the moment.
+
+Set up your basic access to the SDE
+* Grant yourself the 'TRE Administrator' and 'TRE User' roles for your SDE, in the Azure portal.
+
+Once the SDE is deployed, start deploying and testing the services, using the UI.
+* Deploy a shared certificate service for Nexus. Make sure the `domain prefix` is `nexus`, and the `cert name` is `nexus-ssl`
+* Deploy the Nexus shared service
 
 * Deploy a Base workspace
-  * Deploy Guacamole
+  * Deploy Guacamole in the workspace
     * Deploy Linux and Windows VMs
     * Test connectivity and basic functionality
 
@@ -19,7 +25,7 @@ There are several things to test with a new SDE, and they have to happen in the 
 
 * Deploy the ADF shared service
 * Deploy an ADF workspace
-  * Test the ADF workspace... somehow...
+  * Test the ADF workspace... somehow... (Andrii, need docs)
 
 * Test deploying the remaining shared services, at least some of them:
   * Admin VM
