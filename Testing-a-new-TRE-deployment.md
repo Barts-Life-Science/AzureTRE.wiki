@@ -20,12 +20,13 @@ Once the SDE is deployed, start deploying and testing the services, using the UI
       * Connect to desktop
       * Connect to shared storage
       * Check that R, RStudio, Jupyter, Python/Anaconda, Azure Storage Explorer, and the web browser all work
+      * Check Microsoft Office, or LibreOffice, depending on which is installed
       * Check that you can pull system or Python/R updates via Nexus
 
 * Deploy an Airlock workspace
   * Deploy the Airlock Notifier shared service
   * Configure the Airlock Notifier - probably by hand (no, we don't have documentation for that yet)
-    * Test the airlock from your workspace
+    * Test the airlock from your workspace - make an export from a VM, at least.
 
 * Deploy the ADF shared service
 * Deploy an ADF workspace
