@@ -16,7 +16,11 @@ Once the SDE is deployed, start deploying and testing the services, using the UI
 * Deploy a Base workspace
   * Deploy Guacamole in the workspace
     * Deploy Linux and Windows VMs
-    * Test connectivity and basic functionality
+    * Test basic functionality:
+      * Connect to desktop
+      * Connect to shared storage
+      * Check that R, RStudio, Jupyter, Python/Anaconda, Azure Storage Explorer, and the web browser all work
+      * Check that you can pull system or Python/R updates via Nexus
 
 * Deploy an Airlock workspace
   * Deploy the Airlock Notifier shared service
