@@ -19,7 +19,7 @@ Once the SDE is deployed, start deploying and testing the services, using the UI
     * Test basic functionality:
       * Connect to desktop
       * Connect to shared storage
-      * Check that R, RStudio, Jupyter, Python/Anaconda, Azure Storage Explorer, and the web browser all work
+      * Check that R, RStudio, Jupyter, Python/Anaconda, Azure Storage Explorer, Visual Studio Code, and the web browser all work
       * Check Microsoft Office, or LibreOffice, depending on which is installed
       * Check that you can pull system or Python/R updates via Nexus
 
