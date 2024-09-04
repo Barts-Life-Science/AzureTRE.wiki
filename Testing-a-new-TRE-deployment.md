@@ -1,4 +1,5 @@
 # Testing a new SDE deployment
+This is for TRE Developers only, there's nothing for TRE Users on this page.
 
 There are several things to test with a new SDE, and they have to happen in the right order. A minimal plan looks something like this:
 * Deploy the SDE - follow the documentation in the repository for now
