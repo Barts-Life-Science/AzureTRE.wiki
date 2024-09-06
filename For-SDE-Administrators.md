@@ -155,7 +155,7 @@ resource "azurerm_application_insights" "workspace" {
 ```
 Given the issues presented in this [issue](https://github.com/microsoft/AzureTRE/issues/3200), azappi is utilised instead
 
-```
+```hcl
 resource "azapi_resource" "appinsights" {
   type      = "Microsoft.Insights/components@2020-02-02"
   name      = local.app_insights_name
@@ -208,7 +208,7 @@ log {
 At workspace level there is also an individual azure-monitor module per workspace. This integration ensures that monitoring is tailored to the specific workspace environment, capturing logs, metrics, and other telemetry data from the workspace resources only.
 The module itself has the following configuration
 
-```
+```hcl
 module "azure_monitor" {
   source                                   = "./azure-monitor"
   tre_id                                   = var.tre_id
@@ -245,7 +245,7 @@ In addition to deploying Azure Monitor, Log Analytics Workspaces, and Applicatio
 
 Below is an example Terraform configuration that creates a Data Collection Rule targeting specific performance counters and logs from a VM.
 
-```
+```hcl
 resource "azurerm_monitor_data_collection_rule" "example" {
   name                = "example-dcr"
   location            = azurerm_resource_group.example.location
@@ -285,7 +285,7 @@ Once you've created the DCR, you can associate it with a specific VM so that the
 
 Use the following Terraform configuration to associate the DCR with a VM:
 
-```
+```hcl
 resource "azurerm_monitor_data_collection_rule_association" "example" {
   name                  = "example-dcr-association"
   data_collection_rule_id = azurerm_monitor_data_collection_rule.example.id
@@ -303,7 +303,7 @@ To secure data collection and transmission, you can create a **Data Collection E
 
 Below is an example of creating a DCE using Terraform:
 
-```
+```hcl
 resource "azurerm_monitor_data_collection_endpoint" "example" {
   name                = "example-dce"
   location            = azurerm_resource_group.example.location
