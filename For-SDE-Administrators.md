@@ -110,3 +110,221 @@ To disable a user from accessing a workspace, simply remove their registration f
 
 ## Managing SDE Administrators
 To grant someone the SDE Administrator role, use the same procedure as for adding a user to a workspace, but instead, add them to the "**{SDE_NAME} API**" application - so "**sde002 API**" for the Alpha release, for example. Give the user the **TRE Administrators** to grant them full rights on the SDE.
+
+
+## Logging and Monitoring
+### Setting Up Azure Monitor Using Terraform
+
+The Terraform module located in the `azure-monitor` directory of the AzureTRErepository provides a template for deploying Azure Monitor components. This typically includes resources such as Log Analytics Workspaces, Application Insights, and relevant configurations to support monitoring across Azure resources.
+
+#### Key Components of the Azure Monitor Terraform Module
+
+1. **Log Analytics Workspace**:
+    - The Terraform module creates a Log Analytics Workspace, which acts as a central repository for logs and metrics collected by Azure Monitor.
+    - Example code snippet to define a Log Analytics Workspace:
+ ```hcl
+resource "azurerm_log_analytics_workspace" "workspace" {
+    name                       = "log-${var.tre_id}-ws-${local.short_workspace_id}"
+    resource_group_name        = var.resource_group_name
+    location                   = var.location
+    retention_in_days          = 30
+    sku                        = "PerGB2018"
+    tags                       = var.tre_workspace_tags
+    internet_ingestion_enabled = var.enable_local_debugging ? true : false
+
+    lifecycle { ignore_changes = [tags] }
+    }
+```
+
+2. **Application Insights**:
+    - Application Insights is configured to monitor the performance and usage of applications. The integration with Log Analytics Workspace is set up to route telemetry data.
+    - Example code snippet to define an Application Insights resource:
+```hcl
+resource "azurerm_application_insights" "workspace" {
+    name                                = local.app_insights_name
+    location                            = var.location
+    resource_group_name                 = var.resource_group_name
+    workspace_id                        = azurerm_log_analytics_workspace.workspace.id
+    application_type                    = "web"
+    internet_ingestion_enabled          = var.enable_local_debugging ? true  : false
+    force_customer_storage_for_profiler = true
+    tags                                = var.tre_workspace_tags
+
+    lifecycle { ignore_changes = [tags] }
+    }
+```
+Given the issues presented in this [issue](https://github.com/microsoft/AzureTRE/issues/3200), azappi is utilised instead
+
+```
+resource "azapi_resource" "appinsights" {
+  type      = "Microsoft.Insights/components@2020-02-02"
+  name      = local.app_insights_name
+  parent_id = var.resource_group_id
+  location  = var.location
+  tags      = var.tre_workspace_tags
+
+  body = jsonencode({
+    kind = "web"
+    properties = {
+      Application_Type                = "web"
+      Flow_Type                       = "Bluefield"
+      Request_Source                  = "rest"
+      IngestionMode                   = "LogAnalytics"
+      WorkspaceResourceId             = azurerm_log_analytics_workspace.workspace.id
+      ForceCustomerStorageForProfiler = true
+      publicNetworkAccessForIngestion = var.enable_local_debugging ? "Enabled" : "Disabled"
+    }
+  })
+
+  response_export_values = [
+    "id",
+    "properties.ConnectionString",
+  ]
+
+  lifecycle { ignore_changes = [tags] }
+}
+ ```
+3. **Diagnostics Settings**:
+    - Diagnostics settings are configured on various Azure resources to send logs and metrics to the Log Analytics Workspace.
+    - Example code snippet for configuring diagnostics:
+ ```hcl
+resource "azurerm_monitor_diagnostic_setting" "example" {
+name               = "example-diagnostic-setting"
+target_resource_id = azurerm_virtual_machine.example.id
+log_analytics_workspace_id = azurerm_log_analytics_workspace.example.id
+
+log {
+    category = "Administrative"
+    enabled  = true
+    retention_policy {
+    enabled = false
+    }
+    }
+}
+```
+
+### Integrating Azure Monitor with Workspaces
+
+At workspace level there is also an individual azure-monitor module per workspace. This integration ensures that monitoring is tailored to the specific workspace environment, capturing logs, metrics, and other telemetry data from the workspace resources only.
+The module itself has the following configuration
+
+```
+module "azure_monitor" {
+  source                                   = "./azure-monitor"
+  tre_id                                   = var.tre_id
+  location                                 = var.location
+  resource_group_name                      = azurerm_resource_group.ws.name
+  resource_group_id                        = azurerm_resource_group.ws.id
+  tre_resource_id                          = var.tre_resource_id
+  tre_workspace_tags                       = local.tre_workspace_tags
+  workspace_subnet_id                      = module.network.services_subnet_id
+  azure_monitor_dns_zone_id                = module.network.azure_monitor_dns_zone_id
+  azure_monitor_oms_opinsights_dns_zone_id = module.network.azure_monitor_oms_opinsights_dns_zone_id
+  azure_monitor_ods_opinsights_dns_zone_id = module.network.azure_monitor_ods_opinsights_dns_zone_id
+  azure_monitor_agentsvc_dns_zone_id       = module.network.azure_monitor_agentsvc_dns_zone_id
+  blob_core_dns_zone_id                    = module.network.blobcore_zone_id
+  enable_local_debugging                   = var.enable_local_debugging
+  depends_on = [
+    module.network,
+    module.airlock
+  ]
+}
+```
+
+The module has similar layout to the core azure-monitor module, and has deployment of the Azure Monitor Private Linked Scope (AMPLS), along wih private endpoint linking AMPLS to workspace subnet. **In core, it linked it to shared subnet instead, to collected logs from the shared resources.
+
+### Extending Azure Monitor with Data Collection Rules and Private Link
+
+In addition to deploying Azure Monitor, Log Analytics Workspaces, and Application Insights, it's crucial to configure Data Collection Rules (DCRs) for fine-grained control over the data you collect from your resources. This section explains how to create a DCR, associate it with a VM, and ensure secure communication via a Data Collection Endpoint (DCE) linked to the Private Link Scope.
+
+#### Data Collection Rules (DCRs)
+
+**Data Collection Rules** allow you to define precisely what data should be collected from your resources, such as virtual machines, and where that data should be sent. You can specify logs and metrics to be collected and routed to your Log Analytics Workspace.
+
+##### Creating a Data Collection Rule Using Terraform
+
+Below is an example Terraform configuration that creates a Data Collection Rule targeting specific performance counters and logs from a VM.
+
+```
+resource "azurerm_monitor_data_collection_rule" "example" {
+  name                = "example-dcr"
+  location            = azurerm_resource_group.example.location
+  resource_group_name = azurerm_resource_group.example.name
+
+  data_sources {
+    performance_counters {
+      counter_specifiers = [
+        "\\Processor(_Total)\\% Processor Time",
+        "\\Memory\\Available MBytes"
+      ]
+      sampling_frequency_in_seconds = 60
+    }
+
+    windows_event_logs {
+      category = "Security"
+      event_levels = ["Error", "Warning", "Information"]
+    }
+  }
+
+  destinations {
+    log_analytics {
+      name              = "loganalyticsdestination"
+      workspace_resource_id = azurerm_log_analytics_workspace.example.id
+    }
+  }
+}
+```
+
+This rule collects processor time and available memory metrics, as well as security event logs, and sends them to a Log Analytics Workspace.
+
+#### Associating the DCR with a Virtual Machine
+
+Once you've created the DCR, you can associate it with a specific VM so that the VM adheres to the data collection policies defined in the rule.
+
+##### Associating the DCR to a VM
+
+Use the following Terraform configuration to associate the DCR with a VM:
+
+```
+resource "azurerm_monitor_data_collection_rule_association" "example" {
+  name                  = "example-dcr-association"
+  data_collection_rule_id = azurerm_monitor_data_collection_rule.example.id
+  target_resource_id    = azurerm_virtual_machine.example.id
+}
+```
+
+This configuration links the previously defined DCR to a specific virtual machine, ensuring that the VM collects and sends the specified data to Azure Monitor.
+
+#### Creating a Data Collection Endpoint and Adding It to a Private Link Scope
+
+To secure data collection and transmission, you can create a **Data Collection Endpoint (DCE)** and associate it with the Private Link Scope. This ensures that the data is transmitted over a private, secure network rather than the public internet.
+
+##### Defining a Data Collection Endpoint
+
+Below is an example of creating a DCE using Terraform:
+
+```
+resource "azurerm_monitor_data_collection_endpoint" "example" {
+  name                = "example-dce"
+  location            = azurerm_resource_group.example.location
+  resource_group_name = azurerm_resource_group.example.name
+
+  network_access_type  = "PrivateLink"
+  public_network_access_enabled = false
+}
+```
+
+This configuration sets up a DCE that only allows data collection over a private link, ensuring secure data transmission.
+
+##### Adding the DCE to a Private Link Scope
+
+Finally, you can add the DCE to your Private Link Scope, enabling it to function within the scope of your secure, private network.
+
+```hcl
+resource "azurerm_private_link_scope_data_collection_endpoint_association" "example" {
+  private_link_scope_id          = azurerm_private_link_scope.example.id
+  data_collection_endpoint_id    = azurerm_monitor_data_collection_endpoint.example.id
+}
+```
+
+This step associates the DCE with the Private Link Scope, ensuring that the DCE is part of the secure, private network environment you've established.
