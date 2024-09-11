@@ -153,7 +153,7 @@ resource "azurerm_application_insights" "workspace" {
     lifecycle { ignore_changes = [tags] }
     }
 ```
-Given the issues presented in this [issue](https://github.com/microsoft/AzureTRE/issues/3200), azappi is utilised instead
+Given the issues presented in this [issue](https://github.com/microsoft/AzureTRE/issues/3200), azapi is utilised instead
 
 ```hcl
 resource "azapi_resource" "appinsights" {
