@@ -4,7 +4,7 @@
 
 In Terraform, the `boot_diagnostics` block allows you to configure boot diagnostics for Azure VMs, providing either a managed storage account or specifying an existing storage account URI.
 
-#### Configuration Example
+#### Configuration
 
 You can enable boot diagnostics in Terraform for an Azure VM with a managed storage account using the following configuration:
 
