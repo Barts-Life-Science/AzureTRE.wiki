@@ -85,3 +85,196 @@ This feature is particularly useful in scenarios where data protection is paramo
 - Environments where enhanced security is necessary, without the overhead of managing custom encryption keys.
 
 By enabling **Encryption at Host** in Terraform with a simple configuration, you can easily enhance the security posture of your Azure VMs while maintaining operational efficiency.
+
+
+# Encryption at Host for Azure Virtual Machines with Custom Managed Keys
+
+In case we wish to keep the encryption keys history and better control over them, we can utilise Key Vault Keys along with Disk Encryption Set.
+
+In theory this is the set of steps.
+1. Create the Key Vault and Key 
+
+```hcl
+# Azure Key Vault
+
+resource "azurerm_key_vault" "key_vault" {
+  name                        = "workspace-kv"
+  location                    = var.region
+  resource_group_name         = azurerm_resource_group.rg.name
+  sku_name                    = "standard"
+  tenant_id                   = data.azurerm_client_config.current.tenant_id
+  soft_delete_enabled         = true
+  purge_protection_enabled    = true
+
+  access_policy {
+    tenant_id = data.azurerm_client_config.current.tenant_id
+    object_id = data.azurerm_client_config.current.object_id
+
+    key_permissions = [
+      "Get",
+      "List",
+      "Create",
+      "Update",
+      "Delete",
+      "Recover",
+      "Backup",
+      "Restore",
+    ]
+
+    secret_permissions = [
+      "Get",
+      "List",
+      "Set",
+      "Delete",
+      "Recover",
+      "Backup",
+      "Restore",
+    ]
+  }
+}
+
+data "azurerm_client_config" "current" {}
+
+# KV Encryption Key Key
+
+resource "azurerm_key_vault_key" "encryption_key" {
+  name         = "disk-encryption-key"
+  key_vault_id = azurerm_key_vault.key_vault.id
+  key_type     = "RSA"
+  key_size     = 2048
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+```
+
+2. Create Disk Encryption Set and assign RBAC Role for Disk Encryption
+The Disk Encryption Set will use the key stored in Key Vault for encrypting the disks.
+Azure RBAC role must be assigned to allow the Disk Encryption Set access to the Key Vault.
+
+```hcl
+
+# Disk Encryption Set
+
+resource "azurerm_disk_encryption_set" "des" {
+  name                = "workspace-des"
+  location            = var.region
+  resource_group_name = azurerm_resource_group.rg.name
+  key_vault_id        = azurerm_key_vault.key_vault.id
+  key_vault_key_id    = azurerm_key_vault_key.encryption_key.id
+
+  identity {
+    type = "SystemAssigned"
+  }
+}
+
+# Role Assignment for Disk Encryption Set
+
+resource "azurerm_role_assignment" "key_vault_role" {
+  scope                = azurerm_key_vault.key_vault.id
+  role_definition_name = "Contributor"
+  principal_id         = azurerm_disk_encryption_set.des.identity[0].principal_id
+
+  depends_on = [
+    azurerm_disk_encryption_set.des
+  ]
+}
+
+```
+
+3. Create VM with CMK
+
+The VM is created with disk encryption at the host, using the Disk Encryption Set for both the OS and data disks.
+
+```hcl
+
+# Virtual Network
+resource "azurerm_virtual_network" "vnet" {
+  name                = "workspace-vnet"
+  location            = var.region
+  resource_group_name = azurerm_resource_group.rg.name
+  address_space       = ["10.2.3.0/24"]
+
+  subnet {
+    name           = "${lower(var.virtual_machine_name)}-subnet"
+    address_prefix = "10.2.3.0/24"
+  }
+}
+
+# Public IP Address
+resource "azurerm_public_ip" "public_ip" {
+  name                = "workspace-ip"
+  location            = var.region
+  resource_group_name = azurerm_resource_group.rg.name
+  allocation_method   = "Dynamic"
+  sku                 = "Basic"
+}
+
+# Network Interface
+resource "azurerm_network_interface" "nic" {
+  name                = "workspace-nic"
+  location            = var.region
+  resource_group_name = azurerm_resource_group.rg.name
+
+  ip_configuration {
+    name                          = "internal"
+    subnet_id                     = azurerm_virtual_network.vnet.subnet[0].id
+    private_ip_address_allocation = "Dynamic"
+    public_ip_address_id          = azurerm_public_ip.public_ip.id
+  }
+}
+
+# Virtual Machine
+resource "azurerm_virtual_machine" "vm" {
+  name                  = var.virtual_machine_name
+  location              = var.region
+  resource_group_name   = azurerm_resource_group.rg.name
+  network_interface_ids = [azurerm_network_interface.nic.id]
+  vm_size               = var.vm_size
+
+  os_profile {
+    computer_name  = var.virtual_machine_name
+    admin_username = "adminUserIsTest"
+    admin_password = "penpineapplepen"
+  }
+
+  os_profile_windows_config {}
+
+  security_profile {
+    encryption_at_host_enabled = true
+  }
+
+  storage_os_disk {
+    name              = "${var.virtual_machine_name}-osdisk"
+    caching           = "ReadWrite"
+    create_option     = "FromImage"
+    managed_disk_type = "Premium_LRS"
+
+    disk_encryption_set_id = azurerm_disk_encryption_set.des.id
+  }
+
+  storage_data_disk {
+    name              = "workspace-vm01-datadisk1"
+    lun               = 0
+    caching           = "ReadWrite"
+    create_option     = "Empty"
+    disk_size_gb      = 128
+    managed_disk_type = "Premium_LRS"
+
+    disk_encryption_set_id = azurerm_disk_encryption_set.des.id
+  }
+
+  storage_image_reference {
+    publisher = "MicrosoftWindowsServer"
+    offer     = "WindowsServer"
+    sku       = "2019-Datacenter"
+    version   = "latest"
+  }
+
+  depends_on = [
+    azurerm_role_assignment.key_vault_role
+  ]
+}
+
+```
