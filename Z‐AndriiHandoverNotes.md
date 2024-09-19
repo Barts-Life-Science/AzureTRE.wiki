@@ -325,3 +325,191 @@ As alternative, i did the steps above, where I deployed outlook API conection ma
 There is a [layered method to deploy API connections with](https://wso2.com/blogs/thesource/deploy-azure-logic-apps-with-api-connections-using-the-layering-method-with-terraform/) terraform and I thought to try it with Outlook 365, assuming the NHS email domains are hosted on O365. 
 
 For now the one manual step with rest of runtime issues resolved Airlock Notifier, and I was able to get emails as necessary.
+
+# ADF Unit Test
+
+1. In the working directory, create a file named `emp.txt` to upload. You can use standard Bash commands, like `cat`, to create a file:
+
+   ```console
+   cat > emp.txt
+   This is text.
+   ```
+
+   Use **Ctrl+D** to save your new file.
+
+1. To upload the new file to your Azure storage container, use the [az storage blob upload](https://learn.microsoft.com/en-us/cli/azure/storage/blob?view=azure-cli-latest) command:
+
+   ```azurecli
+   az storage blob upload --account-name adfquickstartstorage --name input/emp.txt \
+       --container-name adftutorial --file emp.txt --auth-mode key
+   ```
+
+   This command uploads to a new folder named `input`.
+
+## Create a linked service and datasets
+
+Next, create a linked service and two datasets.
+
+1. Get the connection string for your storage account by using the [az storage account show-connection-string](https://learn.microsoft.com/en-us/cli/azure/storage/account?view=azure-cli-latest#az-storage-account-show-connection-string) command:
+
+   ```azurecli
+   az storage account show-connection-string --resource-group ADFQuickStartRG \
+       --name adfquickstartstorage --key primary
+   ```
+
+1. In your working directory, create a JSON file with this content, which includes your own connection string from the previous step. Name the file `AzureStorageLinkedService.json`:
+
+    ```json
+    {
+        "type": "AzureBlobStorage",
+        "typeProperties": {
+            "connectionString": "DefaultEndpointsProtocol=https;AccountName=<accountName>;AccountKey=<accountKey>;EndpointSuffix=core.windows.net"
+        }
+    }
+    ```
+1. Create a linked service, named `AzureStorageLinkedService`, by using the [az datafactory linked-service create](https://learn.microsoft.com/en-us/cli/azure/datafactory/linked-service?view=azure-cli-latest#az-datafactory-linked-service-create) command:
+
+   ```azurecli
+   az datafactory linked-service create --resource-group ADFQuickStartRG \
+       --factory-name ADFTutorialFactory --linked-service-name AzureStorageLinkedService \
+       --properties AzureStorageLinkedService.json
+   ```
+
+1. In your working directory, create a JSON file with this content, named `InputDataset.json`:
+
+    ```json
+    {
+        "linkedServiceName": {
+            "referenceName": "AzureStorageLinkedService",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "Binary",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobStorageLocation",
+                "fileName": "emp.txt",
+                "folderPath": "input",
+                "container": "adftutorial"
+            }
+        }
+    }
+    ```
+
+1. Create an input dataset named `InputDataset` by using the [az datafactory dataset create](https://learn.microsoft.com/en-us/cli/azure/datafactory/dataset?view=azure-cli-latest#az-datafactory-dataset-create) command:
+
+   ```azurecli
+   az datafactory dataset create --resource-group ADFQuickStartRG \
+       --dataset-name InputDataset --factory-name ADFTutorialFactory \
+       --properties InputDataset.json
+   ```
+
+1. In your working directory, create a JSON file with this content, named `OutputDataset.json`:
+
+    ```json
+    {
+        "linkedServiceName": {
+            "referenceName": "AzureStorageLinkedService",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "Binary",
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobStorageLocation",
+                "folderPath": "output",
+                "container": "adftutorial"
+            }
+        }
+    }
+    ```
+
+1. Create an output dataset named `OutputDataset` by using the [az datafactory dataset create](https://learn.microsoft.com/en-us/cli/azure/datafactory/dataset?view=azure-cli-latest#az-datafactory-dataset-create) command:
+
+   ```azurecli
+   az datafactory dataset create --resource-group ADFQuickStartRG \
+       --dataset-name OutputDataset --factory-name ADFTutorialFactory \
+       --properties OutputDataset.json
+   ```
+
+## Create and run the pipeline
+
+Finally, create and run the pipeline.
+
+1. In your working directory, create a JSON file with this content named `Adfv2QuickStartPipeline.json`:
+
+    ```json
+    {
+        "name": "Adfv2QuickStartPipeline",
+        "properties": {
+            "activities": [
+                {
+                    "name": "CopyFromBlobToBlob",
+                    "type": "Copy",
+                    "dependsOn": [],
+                    "policy": {
+                        "timeout": "7.00:00:00",
+                        "retry": 0,
+                        "retryIntervalInSeconds": 30,
+                        "secureOutput": false,
+                        "secureInput": false
+                    },
+                    "userProperties": [],
+                    "typeProperties": {
+                        "source": {
+                            "type": "BinarySource",
+                            "storeSettings": {
+                                "type": "AzureBlobStorageReadSettings",
+                                "recursive": true
+                            }
+                        },
+                        "sink": {
+                            "type": "BinarySink",
+                            "storeSettings": {
+                                "type": "AzureBlobStorageWriteSettings"
+                            }
+                        },
+                        "enableStaging": false
+                    },
+                    "inputs": [
+                        {
+                            "referenceName": "InputDataset",
+                            "type": "DatasetReference"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "referenceName": "OutputDataset",
+                            "type": "DatasetReference"
+                        }
+                    ]
+                }
+            ],
+            "annotations": []
+        }
+    }
+    ```
+
+1. Create a pipeline named `Adfv2QuickStartPipeline` by using the [az datafactory pipeline create](https://learn.microsoft.com/en-us/cli/azure/datafactory/pipeline?view=azure-cli-latest#az-datafactory-pipeline-create) command:
+
+   ```azurecli
+   az datafactory pipeline create --resource-group ADFQuickStartRG \
+       --factory-name ADFTutorialFactory --name Adfv2QuickStartPipeline \
+       --pipeline Adfv2QuickStartPipeline.json
+   ```
+
+1. Run the pipeline by using the [az datafactory pipeline create-run](https://learn.microsoft.com/en-us/cli/azure/datafactory/pipeline-run?view=azure-cli-latest) command:
+
+   ```azurecli
+   az datafactory pipeline create-run --resource-group ADFQuickStartRG \
+       --name Adfv2QuickStartPipeline --factory-name ADFTutorialFactory
+   ```
+
+   This command returns a run ID. Copy it for use in the next command.
+
+1. Verify that the pipeline run succeeded by using the [az datafactory pipeline-run show](https://learn.microsoft.com/en-us/cli/azure/datafactory/pipeline-run?view=azure-cli-latest#az-datafactory-pipeline-run-show) command:
+
+   ```azurecli
+   az datafactory pipeline-run show --resource-group ADFQuickStartRG \
+       --factory-name ADFTutorialFactory --run-id 00000000-0000-0000-0000-000000000000
+   ```
