@@ -278,3 +278,50 @@ resource "azurerm_virtual_machine" "vm" {
 }
 
 ```
+
+# Airlock Notifier
+The main goal of the airlock notifier is to send out emails based on the airlock review process. 
+The current spike document tries to address two things:
+1. Runtime errors 
+2. Email Senders (SMTP and others)
+
+With current setup, the logic app deployes with runtime errors, and although it sucessfully deployes on TRE portal it does not appear to function and going through Azure Portal it indicates errors in the runtime.
+
+## Runtime errors
+At present Azure Logic apps support Azure Functions V4 while V3 versions are [at end of support](https://techcommunity.microsoft.com/t5/azure-integration-services-blog/azure-logic-apps-standard-now-supports-azure-functions-v4/ba-p/3656072). 
+
+By default the terrafform module `azurerm_logic_app_standard` is deployed with [default version of V3](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/logic_app_standard#version), although it does suggest end of support too.
+
+Given these conditions, I updated function app versions and subsequently the runtime in `airlock_notifier.tf`, as seen in this [commit linked](https://github.com/Barts-Life-Science/AzureTRE/commit/04c2f5dbec829d033cf4ca26761ad743137ade53).
+
+**Note: The version update also requires a more recent NODE version so I updated that to the ~14 but it can be updated to most up to date version "~18" too.
+
+When the terraform file is updated, make sure to iterate version in the `porter.yaml` as we are modifying the overall bundle.
+
+### Deployment
+Make sure the current airlock notifier is disabled and deleted. 
+
+Once it is deleted, run the 
+``` 
+make shared_service_bundle BUNDLE=airlock_notifier
+```
+This should deploy the new Porter bundle version, and Airlock Notifier can be redeployed with Template version updated in the Details of the Shared Service deployed.
+
+On Azure portal, the logic app and the workflow should both have a Runtime displayed in the right corners of the Overview sections.
+
+## Email Sender (SMTP vs Outlook)
+Given I did not have the necessary information for SMTP provider, I decided to trial out any other connector which would allow me to send emails to the users as long as I knew my email, therefore I chose outlook.
+
+Once the new logic app is deployed, its workflow can be adjusted via the Developer - Designer mode to have the "Send an email (V2)" instead of SMTP, which requires an outlook connection, and creates it for you along with manual authorisation. Once the API connection is set it can be used by any other logic app as long as it is within the same resource group (I think).
+
+The only limitation at the moment with current outlook API connection is that it requires a manual authorisation before deploying it as part of terraform. 
+
+I believe this could cause an issue related to SMTP connection, where the API resource is not deployed because it doesnt have a runtime URI referenced in `connections.json` in the airlock airlock_notifier folder.
+`"connectionRuntimeUrl": "@appsetting('smtp_connection_runtime_url')"`
+The @appsetting smtp_connection_runtime_url indicates it could be part of Logic App's Environment Variables (found under  Logic Apps Settings blade on Azure Portal), because all other appSettings mentioned in `connection.json` can be found there and I couldn't find in codebase what step deployes this specific API connection.
+
+As alternative, i did the steps above, where I deployed outlook API conection manually first (as part of Logic App Workflow Send Email V2), and then added it as part of connections base with functional `connectionRuntimeUrl` to [connections.json](https://github.com/Barts-Life-Science/AzureTRE/commit/04c2f5dbec829d033cf4ca26761ad743137ade53#diff-563b662f85487b46e9573dda67a4736b4a9020500401ccf6d4f74bef29b60c70).
+
+There is a [layered method to deploy API connections with](https://wso2.com/blogs/thesource/deploy-azure-logic-apps-with-api-connections-using-the-layering-method-with-terraform/) terraform and I thought to try it with Outlook 365, assuming the NHS email domains are hosted on O365. 
+
+For now the one manual step with rest of runtime issues resolved Airlock Notifier, and I was able to get emails as necessary.
