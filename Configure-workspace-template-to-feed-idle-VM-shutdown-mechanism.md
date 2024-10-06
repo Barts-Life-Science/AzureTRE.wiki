@@ -35,7 +35,7 @@ Configuration
 
 ![image](https://github.com/user-attachments/assets/9dbca0f5-a877-4668-9f0b-e144f92c6489)
 
-5.Azure RunBook: An Azure Runbook named XXXX was created with the organization automation account named [bh-automation-acc](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true#@BHPrecisionMedicine.onmicrosoft.com/resource/subscriptions/87ad76be-f07f-4c25-b344-9a37c52d9c66/resourceGroups/rg-sdebeta/providers/Microsoft.Automation/automationAccounts/bh-automation-acc). The purpose of this is to host the solution that upon triggered, maps the newly created VM to the Data collection rule.
+5.Azure RunBook: An Azure Runbook named Monitor-New-Vm was created with the organization automation account named [bh-automation-acc](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true#@BHPrecisionMedicine.onmicrosoft.com/resource/subscriptions/87ad76be-f07f-4c25-b344-9a37c52d9c66/resourceGroups/rg-sdebeta/providers/Microsoft.Automation/automationAccounts/bh-automation-acc). The purpose of this is to host the solution that upon triggered, maps the newly created VM to the Data collection rule.
 
 ![image](https://github.com/user-attachments/assets/bc124e05-aeaf-43a3-b320-b12cc566d473)
 
@@ -68,7 +68,7 @@ Configurations
 
 ![image](https://github.com/user-attachments/assets/94c7c263-f262-4130-a682-bc29056fc895)
 
-4.Azure RunBook: An Azure Runbook named XXXX was created with the organization automation account named [bh-automation-acc](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true#@BHPrecisionMedicine.onmicrosoft.com/resource/subscriptions/87ad76be-f07f-4c25-b344-9a37c52d9c66/resourceGroups/rg-sdebeta/providers/Microsoft.Automation/automationAccounts/bh-automation-acc).  The purpose of this is to host the solution that upon triggered by the action group, shuts down the Idle machine.
+4.Azure RunBook: An Azure Runbook named vm-auto-shutdown was created with the organization automation account named [bh-automation-acc](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true#@BHPrecisionMedicine.onmicrosoft.com/resource/subscriptions/87ad76be-f07f-4c25-b344-9a37c52d9c66/resourceGroups/rg-sdebeta/providers/Microsoft.Automation/automationAccounts/bh-automation-acc).  The purpose of this is to host the solution that upon triggered by the action group, shuts down the Idle machine.
 
 ![image](https://github.com/user-attachments/assets/8ba2257d-a939-44ed-9c85-a85cbcd483a1)
 
