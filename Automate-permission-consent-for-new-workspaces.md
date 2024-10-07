@@ -1,4 +1,4 @@
-GRANT ADMIN PERMISSION:
+**GRANT ADMIN PERMISSION:**
 Purpose: The purpose of this is to automate the admin permission consent that pops up when a new project is created within the SDE environment. 
 ![image](https://github.com/user-attachments/assets/40a323ac-a708-4488-8039-4d61143e77e8)
 
