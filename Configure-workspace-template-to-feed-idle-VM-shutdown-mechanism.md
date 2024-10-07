@@ -1,8 +1,8 @@
 AUTO SHUTDOWN IDLE VMs
 
-Purpose: The purpose of this solution is to preserve compute resource and reduce costing in situations where users leave their VM(s) running for more than 1 hour without use and the machine is in idle state of CPU usage of <5
+Purpose: The purpose of this solution is to preserve compute resource and reduce costing in situations where users leave their VM(s) running for more than 1 hour without use and the machine is in idle state of CPU usage of <5 by shutting down the idle machine. Importantly, it disables the connect button on SDE as the machine goes to deallocated state after shutting down.
 
-SCOPE: This scope of this solution is targeted at that SDE BETA level. This means that it is only the Machines that are idle (running for >=1h) and within the SDE Beta environment that will be deallocated.
+SCOPE: The scope of this solution is targeted at that SDE BETA level. This means that it is only the Machines that are idle (running for >=1h and has cpu usage of <5 ) and within the SDE Beta environment that will be deallocated.
 Configuration
 1.	Set up a data collection rule: This helps to specify the type of data needed and specify the data processing and collection point.
 2.	Log Analytics workspaces: This helps to house data for querying, alerting and actioning.
@@ -19,19 +19,19 @@ The setup of this solution is partitioned into two.
 SETUP Explanation:
 The mapping of every newly created VM in the SDE environment to the data collection rule (DCR). 
 Configuration
-1.	Azure Policy on the subscription: Azure Policy name Auto-vm-shutdown was set up on the precision medicine tenancy’s subscription. This helps to listen to the creation of VMs in the subscription and sends available data to a log analytics workspace. The reason the policy is setup at the subscription level is because when a new VM is created within SDE, it is created inside the SDE workspace resource group. So, if the policy is setup at the resource group level, only the VMs within that resource group will be captured. This is not what we want, instead we want all the VMs created within the SDE Beta environment to be captured.
+1.	Azure Policy on the subscription: Azure Policy named Auto-vm-shutdown was set up on the precision medicine subscription. This helps to listen to the creation of VMs in the subscription and sends available data to a log analytics workspace. The reason the policy is setup at the subscription level is because when a new VM is created within SDE, it is created inside its own unique SDE workspace resource group. So, if the policy is setup at the resource group level, only the VMs within that resource group will be captured. This is not what we want, instead we want all the VMs created within the SDE Beta environment to be captured.
 
 ![image](https://github.com/user-attachments/assets/fb0fd862-b0f5-4914-9155-081b1e7c099d)
 
-2.Log Analytics Workspace: A log analytics workspace named [Monitor-New-VM](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true#@BHPrecisionMedicine.onmicrosoft.com/resource/subscriptions/87ad76be-f07f-4c25-b344-9a37c52d9c66/resourceGroups/rg-sdebeta/providers/Microsoft.OperationalInsights/workspaces/Monitor-New-VM) was created, and this is where the azure policy above sends all collected data to for further querying.
+2.Log Analytics Workspace: A log analytics workspace named [Monitor-New-VM](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true#@BHPrecisionMedicine.onmicrosoft.com/resource/subscriptions/87ad76be-f07f-4c25-b344-9a37c52d9c66/resourceGroups/rg-sdebeta/providers/Microsoft.OperationalInsights/workspaces/Monitor-New-VM) was created, and this is where the azure policy above sends all collected data for further querying.
 
 ![image](https://github.com/user-attachments/assets/9e72306b-4030-4831-89c0-60ceda4f52e5)
 
-3.Alert: Within the [Monitor-New-VM](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true#@BHPrecisionMedicine.onmicrosoft.com/resource/subscriptions/87ad76be-f07f-4c25-b344-9a37c52d9c66/resourceGroups/rg-sdebeta/providers/Microsoft.OperationalInsights/workspaces/Monitor-New-VM)  Log analytics workspace, An alert named Monitor-New-VM was created. The purpose of this is that when data becomes available in the Log Analytics workspace, it calls an action group.
+3.Alert: Within the [Monitor-New-VM](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true#@BHPrecisionMedicine.onmicrosoft.com/resource/subscriptions/87ad76be-f07f-4c25-b344-9a37c52d9c66/resourceGroups/rg-sdebeta/providers/Microsoft.OperationalInsights/workspaces/Monitor-New-VM)  Log analytics workspace, An alert named Monitor-New-VM was created. The purpose of this is to call an action group when data becomes available in the Log Analytics workspace.
 
 ![image](https://github.com/user-attachments/assets/969173e9-2ce4-469c-b318-811a25dcaebe)
 
-4.ActionGroup: Within the [Monitor-New-VM](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true#@BHPrecisionMedicine.onmicrosoft.com/resource/subscriptions/87ad76be-f07f-4c25-b344-9a37c52d9c66/resourceGroups/rg-sdebeta/providers/Microsoft.OperationalInsights/workspaces/Monitor-New-VM)  Log analytics workspace, An action Group named [vm-auto-shutdown-Ag](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true) was created. The purpose of this is to call the Azure runbook which is one of the Azure’s automation solutions for running custom solution scripts.
+4.ActionGroup: Within the [Monitor-New-VM](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true#@BHPrecisionMedicine.onmicrosoft.com/resource/subscriptions/87ad76be-f07f-4c25-b344-9a37c52d9c66/resourceGroups/rg-sdebeta/providers/Microsoft.OperationalInsights/workspaces/Monitor-New-VM)  Log analytics workspace, An action Group named [vm-auto-shutdown-Ag](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true) was created. The purpose of this is to call the Azure runbook which hosts the custom solution.
 
 ![image](https://github.com/user-attachments/assets/9dbca0f5-a877-4668-9f0b-e144f92c6489)
 
@@ -44,12 +44,13 @@ Configuration
 ![image](https://github.com/user-attachments/assets/2cbacd44-22ec-4f32-b5ec-4224e7617540)
 
 6. Data collection Rule: A data collection rule named [Vm-Auto-Shutdown-Coll-Rule-BETA](https://portal.azure.com/?feature.tokencaching=true&feature.internalgraphapiversion=true#@BHPrecisionMedicine.onmicrosoft.com/asset/Microsoft_Azure_Monitoring/DataCollectionRules/subscriptions/87ad76be-f07f-4c25-b344-9a37c52d9c66/resourceGroups/mgmt-sde-beta/providers/Microsoft.Insights/dataCollectionRules/Vm-Auto-Shutdown-Coll-Rule-BETA) was created. The purpose of this is to aggregate VMs and collect their metric data and then send it to a log analytics workspace.
-The workflow of mapping every newly created VM in the SDE environment to the data collection rule (DCR).
+
 
 ![image](https://github.com/user-attachments/assets/11ebf5c1-a80c-4a1b-84c7-619cdd0fa903)
 
 ![image](https://github.com/user-attachments/assets/781dd3af-7d7b-4226-b59d-bfa66d06d398)
 
+The workflow of mapping every newly created VM in the SDE environment to the data collection rule (DCR).
 Azure Policy  Log Analytics Workspace  Alert  Action Group  Azure RunBook  Data collection Rule
 
 The shutting down of all Idle Machine(s)
