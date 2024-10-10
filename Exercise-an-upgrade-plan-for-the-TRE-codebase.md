@@ -31,8 +31,9 @@ To achieve the above, we need
 2. configure the Github Action to point to different deployment slots.
 3. Develop deployment script.
 4. Configure the deployment automation. We have a few options here depending on the changes made: 
-      A. Automate the process to deploy the system from end to end. This will go through the process of the doit-all.sh and the only-the-good-bit.sh 
-      solutions. 
-      B. Automate the process to be flexible for users to dictate the deployment bit. A good example of where we will need this is the update of changes 
-      made to the guacamole templates.
+
+     * Automate the process to deploy the system from end to end. This will go through the process of the doit-all.sh and the only-the-good-bit.sh 
+       solutions. 
+     * Automate the process to be flexible for users to dictate the deployment bit. A good example of where we will need this is the update of changes 
+       made to the guacamole templates.
 
