@@ -7,16 +7,23 @@ We infiltrate and exfiltrate data through the airlock mechanism and share data b
 •	The Value: Right now, the setting is set to 0, which means no extra security is required. This is not what we want. We want every security we can get within our SDE environment.
 Enabling the windows SMB Signalling:
 Press Win + R to open the Run dialog box. In the box, type “regedit” and press the enter button.
+
 ![image](https://github.com/user-attachments/assets/98a5be9b-d357-4d3e-969d-51abd51c8aec)
+
 This will open the registry editor. 
+
 ![image](https://github.com/user-attachments/assets/cd98dd4d-deb5-4236-8062-73a9e7605944)
 
 In the registry editor, navigate to the following path.
 HKEY_LOCAL_MACHINE  System  CurrentControlSet  Services  LanManServer  Parameters
 In the Parameters folder, look for the “RequireSecuritySignature” and double click it.
+
 ![image](https://github.com/user-attachments/assets/e16d3876-fe92-4a9b-9140-4243fadcc375)
+
 Change the value in the “value data” field from 0 to 1.
+
 ![image](https://github.com/user-attachments/assets/d6012125-179d-4ea1-a01e-9fdd2c66a7d7)
+
 Click ok, close the registry editor, and restart the computer.
 
 Programmatically Enabling the windows SMB Signalling in our custom images.
