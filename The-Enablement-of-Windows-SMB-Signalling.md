@@ -15,7 +15,7 @@ This will open the registry editor.
 ![image](https://github.com/user-attachments/assets/cd98dd4d-deb5-4236-8062-73a9e7605944)
 
 In the registry editor, navigate to the following path.
-HKEY_LOCAL_MACHINE  System  CurrentControlSet  Services  LanManServer  Parameters
+HKEY_LOCAL_MACHINE --> System --> CurrentControlSet --> Services --> LanManServer --> Parameters
 In the Parameters folder, look for the “RequireSecuritySignature” and double click it.
 
 ![image](https://github.com/user-attachments/assets/e16d3876-fe92-4a9b-9140-4243fadcc375)
