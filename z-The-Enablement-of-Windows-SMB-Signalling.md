@@ -29,3 +29,8 @@ Click ok, close the registry editor, and restart the computer.
 Programmatically Enabling the windows SMB Signalling in our custom images.
 In the process of building the custom image, set the SMB enabling value to 1 using the below code.
 reg add "HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\LanManServer\Parameters" /v RequireSecuritySignature /t REG_DWORD /d 1 /f 
+
+After programmatically running the above code, go back to the HKEY_LOCAL_MACHINE --> System --> CurrentControlSet --> Services --> LanManServer --> Parameters
+In the Parameters folder, you will notice that the “RequireSecuritySignature” has changed to "enablesecuritysignature". Double click it and the value should be 0.
+
+![image](https://github.com/user-attachments/assets/06ded08f-34eb-4914-9190-c74874cf33b8)
