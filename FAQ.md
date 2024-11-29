@@ -43,6 +43,24 @@ For virtual machines, however, the process is more complicated. You first need t
 
 Disabling and re-enabling can take some time, up to 10 minutes or more, so be patient. 
 
+## Linux FAQs
+### How can I use Python packages?
+The best way to use Python is via `conda`, which is installed on all our custom images. You should create one or more conda environments for your work, preferably on the shared storage disk so that it can be shared between machines. That way, you won't need to re-create the environment every time you boot up a new VM. E.g., on Linux:
+```
+mkdir -p /shared-storage/conda
+conda create -p /shared-storage/conda/my-env
+conda activate /shared-storage/conda/my-env
+conda install numpy
+...
+```
+
+### My Linux VM isn't mounting the shared storage, or I can't install packages via Nexus
+There's a problem with the Nexus repository mirror at the moment which means it sometimes hangs. When that happens, you won't be able to pull in new software packages, and any new Linux VMs you create will not be able to connect to the shared storage.
+
+Windows VMs are not affected to the same extent, though once the Nexus server goes down, they won't be able to pull new packages either.
+
+Send us an email, we can reboot the Nexus server. That usually fixes things.
+
 ## Team management
 ## Data management
 ## Support
