@@ -20,3 +20,8 @@ Even though the Microsoft Graph API is configured on our tenancy, I attempted en
 ![image](https://github.com/user-attachments/assets/ccea5740-3d00-4577-b940-b6b2886fac5e)
 
 
+**CONCLUSION:**
+Based on investigation and the above screenshot, the organization is presently leveraging the Microsoft recommended MFA security default. With this, Microsoft noted that 99.9% of account compromise could be stopped by using MFA which is a feature that the security default provides. 
+
+The recommendation will be to continue leveraging on the Microsoft default MFA rather than customising a custom conditional access policy.
+
