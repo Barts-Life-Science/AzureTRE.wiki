@@ -16,5 +16,7 @@ All the above authentication mechanisms were tested and were all prompted for MF
 
 Even though the Microsoft Graph API is configured on our tenancy, I attempted enabling conditional access and I got the below result.
 
-![image](https://github.com/user-attachments/assets/78872f32-2d74-41e9-af7c-55fdf6b5bc3f)
+
+![image](https://github.com/user-attachments/assets/ccea5740-3d00-4577-b940-b6b2886fac5e)
+
 
