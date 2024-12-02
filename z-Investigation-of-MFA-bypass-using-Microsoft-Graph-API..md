@@ -16,7 +16,7 @@ All the above authentication mechanisms were tested and were all prompted for MF
 
 Even though the Microsoft Graph API is configured on our tenancy, I attempted enabling conditional access and I got the below result.
 
-
+https://portal.azure.com/#view/Microsoft_AAD_ConditionalAccess/PolicyBlade
 ![image](https://github.com/user-attachments/assets/ccea5740-3d00-4577-b940-b6b2886fac5e)
 
 
