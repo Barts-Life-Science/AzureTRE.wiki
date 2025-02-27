@@ -2,7 +2,7 @@ Azure Data Factory (ADF) provides a seamless way to push data into a relational 
 To establish a connection between ADF and the RDBMS in the TRE workspace, a linked service, a private endpoint, and an approval must be configured, providing the necessary authentication credentials and connection details. 
 AzureSQL was used as the RDBMS for this configuration as the organization is a heavy user of the Microsoft Azure to leverage on direct Microsoft security and easy configuration.
 Architectural Explanation of the setup.
-In the AzureTRE/templates/workspace_services/azuresql/terraform/azuresql.tf, the following resources was created:
+In the `AzureTRE/templates/workspace_services/azuresql/terraform/azuresql.tf`, the following resources was created:
 1.	A data resource: This was used to retrieve the existing ADF named adf_core.
 2.	An azurerm_data_factory_linked_service_azure_sql_database linked service resource: This is the service that links the data factory and the Azure SQL server together.
 3.	An azurerm_data_factory_managed_private_endpoint private endpoint resource: This is the resource that enables the secured connection between the data source and the data destination.
