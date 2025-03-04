@@ -25,6 +25,12 @@ You should see the screen below.
 
 ![image](https://github.com/user-attachments/assets/bce49b8c-dccb-47d3-88a8-1430370b3167)
 
+If you are unable to access the database, due to role/permission issue, follow this steps to grant the required permission.
+You will need to grant the Storage blob data Owner role role on the db-server rather than the db itself.
+ 
+on the overview page of the db, click on the server name this will take you to the server's overview page
+On the server's page, click on the Access control (IAM)  and grant the Storage blob data Owner role
+
 Dropdown on the table and you should see the tables in the database. you can query the tables to see the data.
 
 ![image](https://github.com/user-attachments/assets/930403b3-ce32-4da0-84a7-c47b1369b778)
